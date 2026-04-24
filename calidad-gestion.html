@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="es-DO" data-bs-spy="scroll" data-bs-target="#qualitySpy" data-bs-smooth-scroll="true" tabindex="0">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Calidad en la Gestión | ITLA</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+  <style>
+    :root{
+      --itla-green:#0f9d58;
+      --itla-green-2:#18c878;
+      --itla-dark:#06281f;
+      --itla-soft:#effbf5;
+      --itla-gold:#f7c948;
+      --glass:rgba(255,255,255,.15);
+    }
+    *{scroll-behavior:smooth;}
+    body{font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;background:#f5fbf8;color:#17352c;overflow-x:hidden;}
+    .premium-nav{backdrop-filter: blur(16px);background:rgba(6,40,31,.92);border-bottom:1px solid rgba(255,255,255,.12);}
+    .navbar-brand img{height:42px;}
+    .nav-link{font-weight:600;}
+    .hero{min-height:100vh;position:relative;display:flex;align-items:center;overflow:hidden;background: radial-gradient(circle at top left, rgba(24,200,120,.35), transparent 35%), linear-gradient(135deg, #06281f 0%, #0f9d58 48%, #071b16 100%);}
+    .hero::before{content:"";position:absolute;inset:0;background-image: linear-gradient(rgba(255,255,255,.04) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.04) 1px, transparent 1px);background-size:42px 42px;mask-image:linear-gradient(to bottom, black, transparent 90%);}
+    .floating-orb{position:absolute;border-radius:50%;filter:blur(1px);opacity:.7;animation:float 7s ease-in-out infinite;}
+    .orb-1{width:180px;height:180px;background:rgba(247,201,72,.28);top:18%;right:12%;}
+    .orb-2{width:110px;height:110px;background:rgba(255,255,255,.18);bottom:16%;left:8%;animation-delay:1.2s;}
+    .orb-3{width:75px;height:75px;background:rgba(24,200,120,.45);top:62%;right:28%;animation-delay:2s;}
+    @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-24px)}}
+    .glass-card{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.24);box-shadow:0 20px 60px rgba(0,0,0,.25);backdrop-filter: blur(18px);border-radius:2rem;}
+    .hero-title{font-size:clamp(2.8rem, 7vw, 6.5rem);font-weight:900;letter-spacing:-.06em;line-height:.95;}
+    .soft-section{background:linear-gradient(180deg,#f5fbf8 0%,#fff 100%);}
+    .section-kicker{color:var(--itla-green);font-weight:800;text-transform:uppercase;letter-spacing:.16em;font-size:.78rem;}
+    .feature-card{border:0;border-radius:1.6rem;box-shadow:0 18px 50px rgba(15,157,88,.08);transition:.35s ease;background:#fff;overflow:hidden;}
+    .feature-card:hover{transform:translateY(-10px) scale(1.01);box-shadow:0 24px 70px rgba(15,157,88,.18);}
+    .icon-bubble{width:58px;height:58px;display:grid;place-items:center;border-radius:18px;background:linear-gradient(135deg,var(--itla-green),var(--itla-green-2));color:#fff;font-size:1.6rem;box-shadow:0 12px 26px rgba(15,157,88,.32);}
+    .metric{font-size:2.3rem;font-weight:900;color:var(--itla-dark);}
+    .sticky-panel{position:sticky;top:90px;}
+    .list-group-item.active{background:linear-gradient(135deg,var(--itla-green),var(--itla-green-2));border-color:transparent;}
+    .quality-carousel .carousel-item{min-height:390px;border-radius:2rem;overflow:hidden;background:linear-gradient(135deg,#06281f,#0f9d58);}
+    .timeline{position:relative;}
+    .timeline::before{content:"";position:absolute;left:28px;top:0;bottom:0;width:4px;background:linear-gradient(var(--itla-green),var(--itla-gold));border-radius:50px;}
+    .timeline-item{position:relative;padding-left:78px;margin-bottom:28px;}
+    .timeline-dot{position:absolute;left:12px;top:0;width:36px;height:36px;border-radius:50%;background:#fff;border:8px solid var(--itla-green);box-shadow:0 10px 25px rgba(15,157,88,.25);}
+    .process-table{border-radius:1rem;overflow:hidden;}
+    .process-table thead{background:var(--itla-dark);color:#fff;}
+    .gradient-box{background:linear-gradient(135deg,#06281f,#0f9d58);border-radius:2rem;color:#fff;overflow:hidden;position:relative;}
+    .gradient-box::after{content:"";position:absolute;width:420px;height:420px;border-radius:50%;background:rgba(255,255,255,.08);right:-140px;top:-160px;}
+    .form-control:focus,.form-select:focus{border-color:var(--itla-green);box-shadow:0 0 0 .25rem rgba(15,157,88,.15);}
+    .btn-itla{--bs-btn-bg:var(--itla-green);--bs-btn-border-color:var(--itla-green);--bs-btn-hover-bg:#0b7e47;--bs-btn-hover-border-color:#0b7e47;--bs-btn-color:#fff;--bs-btn-hover-color:#fff;border-radius:999px;font-weight:800;padding:.82rem 1.35rem;}
+    .btn-outline-itla{--bs-btn-color:var(--itla-green);--bs-btn-border-color:var(--itla-green);--bs-btn-hover-bg:var(--itla-green);--bs-btn-hover-border-color:var(--itla-green);--bs-btn-hover-color:#fff;border-radius:999px;font-weight:800;}
+    .award-ribbon{position:absolute;top:18px;right:-44px;background:var(--itla-gold);color:#1e281f;font-weight:900;transform:rotate(35deg);padding:.45rem 3.4rem;box-shadow:0 10px 25px rgba(0,0,0,.16);}
+    .footer-premium{background:#061c16;color:#d9fff0;}
+    .mini-pulse{animation:pulseSoft 2.2s infinite;}
+    @keyframes pulseSoft{0%{box-shadow:0 0 0 0 rgba(24,200,120,.4)}70%{box-shadow:0 0 0 18px rgba(24,200,120,0)}100%{box-shadow:0 0 0 0 rgba(24,200,120,0)}}
+    .accordion-button:not(.collapsed){background:#ecfff5;color:#0b5a39;box-shadow:none;}
+    .accordion-button:focus{box-shadow:0 0 0 .25rem rgba(15,157,88,.12);}
+    .ratio-card{border-radius:2rem;overflow:hidden;box-shadow:0 25px 70px rgba(6,40,31,.18);}
+  </style>
+</head>
+<body>
+
+
+<style id="itla-global-nav-style">
+.itla-global-launcher{position:fixed;left:1rem;bottom:1rem;z-index:2050;display:flex;gap:.5rem;align-items:center}
+.itla-global-launcher .btn{box-shadow:0 14px 34px rgba(0,0,0,.25);border-radius:999px}
+.itla-global-panel a{text-decoration:none}
+.itla-global-mini{position:fixed;left:1rem;bottom:4.7rem;z-index:2049;max-width:320px}
+@media(max-width:576px){.itla-global-mini{display:none}.itla-global-launcher{left:.75rem;bottom:.75rem}}
+</style>
+<div class="itla-global-launcher">
+  <button class="btn btn-success px-3" type="button" data-bs-toggle="offcanvas" data-bs-target="#itlaGlobalMenu" aria-controls="itlaGlobalMenu">
+    <i class="bi bi-grid-3x3-gap-fill me-1"></i> Páginas
+  </button>
+  <a class="btn btn-warning px-3" href="index.html"><i class="bi bi-house-fill me-1"></i> Inicio</a>
+</div>
+<div class="offcanvas offcanvas-start itla-global-panel" tabindex="-1" id="itlaGlobalMenu" aria-labelledby="itlaGlobalMenuLabel">
+  <div class="offcanvas-header text-bg-success">
+    <h5 class="offcanvas-title" id="itlaGlobalMenuLabel">Navegación del proyecto</h5>
+    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" aria-label="Cerrar"></button>
+  </div>
+  <div class="offcanvas-body">
+    <div class="list-group list-group-flush rounded-4 overflow-hidden shadow-sm">
+      <a class="list-group-item list-group-item-action d-flex justify-content-between align-items-center" href="index.html"><span>Inicio</span><i class="bi bi-arrow-right"></i></a>
+<a class="list-group-item list-group-item-action d-flex justify-content-between align-items-center" href="quienes-somos.html"><span>Quiénes somos</span><i class="bi bi-arrow-right"></i></a>
+<a class="list-group-item list-group-item-action d-flex justify-content-between align-items-center" href="historia.html"><span>Historia</span><i class="bi bi-arrow-right"></i></a>
+<a class="list-group-item list-group-item-action d-flex justify-content-between align-items-center" href="oferta-academica.html"><span>Oferta Académica</span><i class="bi bi-arrow-right"></i></a>
+<a class="list-group-item list-group-item-action d-flex justify-content-between align-items-center" href="cafe-digital.html"><span>Café Digital</span><i class="bi bi-arrow-right"></i></a>
+<a class="list-group-item list-group-item-action d-flex justify-content-between align-items-center" href="contactos.html"><span>Contactos</span><i class="bi bi-arrow-right"></i></a>
+<a class="list-group-item list-group-item-action d-flex justify-content-between align-items-center" href="transparencia.html"><span>Transparencia</span><i class="bi bi-arrow-right"></i></a>
+<a class="list-group-item list-group-item-action d-flex justify-content-between align-items-center" href="gestion-docente.html"><span>Gestión Docente</span><i class="bi bi-arrow-right"></i></a>
+<a class="list-group-item list-group-item-action d-flex justify-content-between align-items-center" href="rectoria.html"><span>Rectoría</span><i class="bi bi-arrow-right"></i></a>
+<a class="list-group-item list-group-item-action d-flex justify-content-between align-items-center" href="calidad-gestion.html"><span>Calidad</span><i class="bi bi-arrow-right"></i></a>
+    </div>
+    <div class="alert alert-success mt-3 mb-0"><i class="bi bi-check-circle-fill me-2"></i>Estas páginas están interconectadas de forma local.</div>
+  </div>
+</div>
+
+
+  <nav class="navbar navbar-expand-lg navbar-dark fixed-top premium-nav">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center gap-2" href="#inicio">
+        <img src="https://itla.edu.do/wp-content/uploads/2025/02/logo-itla-blanco.png" alt="ITLA">
+        <span class="fw-bold small d-none d-md-inline">Calidad Institucional</span>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvasMenu" aria-controls="offcanvasMenu">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="mainNav">
+        <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+          <li class="nav-item"><a class="nav-link" href="#gestion">Gestión</a></li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">Procesos</a>
+            <ul class="dropdown-menu dropdown-menu-end shadow border-0 rounded-4 p-2">
+              <li><a class="dropdown-item rounded-3" href="#certificaciones"><i class="bi bi-award me-2"></i>Certificaciones</a></li>
+              <li><a class="dropdown-item rounded-3" href="#mejora"><i class="bi bi-graph-up-arrow me-2"></i>Mejora continua</a></li>
+              <li><a class="dropdown-item rounded-3" href="#indicadores"><i class="bi bi-speedometer2 me-2"></i>Indicadores</a></li>
+            </ul>
+          </li>
+          <li class="nav-item"><a class="nav-link" href="#contacto">Contacto</a></li>
+        </ul>
+        <button class="btn btn-sm btn-itla ms-lg-3" data-bs-toggle="modal" data-bs-target="#qualityModal"><i class="bi bi-stars me-1"></i> Ver sistema</button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="offcanvas offcanvas-end text-bg-dark" tabindex="-1" id="offcanvasMenu">
+    <div class="offcanvas-header">
+      <h5 class="offcanvas-title">Menú de Calidad</h5>
+      <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas"></button>
+    </div>
+    <div class="offcanvas-body">
+      <div class="list-group list-group-flush">
+        <a href="#inicio" class="list-group-item list-group-item-action bg-transparent text-white border-secondary" data-bs-dismiss="offcanvas">Inicio</a>
+        <a href="#gestion" class="list-group-item list-group-item-action bg-transparent text-white border-secondary" data-bs-dismiss="offcanvas">Gestión</a>
+        <a href="#certificaciones" class="list-group-item list-group-item-action bg-transparent text-white border-secondary" data-bs-dismiss="offcanvas">Certificaciones</a>
+        <a href="#mejora" class="list-group-item list-group-item-action bg-transparent text-white border-secondary" data-bs-dismiss="offcanvas">Mejora continua</a>
+        <a href="#contacto" class="list-group-item list-group-item-action bg-transparent text-white border-secondary" data-bs-dismiss="offcanvas">Contacto</a>
+      </div>
+      <div class="alert alert-success mt-4 rounded-4" role="alert"><i class="bi bi-check-circle-fill me-2"></i>Portal optimizado con Bootstrap.</div>
+    </div>
+  </div>
+
+  <header class="hero text-white" id="inicio">
+    <span class="floating-orb orb-1"></span><span class="floating-orb orb-2"></span><span class="floating-orb orb-3"></span>
+    <div class="container position-relative py-5">
+      <nav aria-label="breadcrumb" class="mb-4 animate__animated animate__fadeInDown">
+        <ol class="breadcrumb breadcrumb-chevron glass-card px-3 py-2 d-inline-flex mb-0">
+          <li class="breadcrumb-item"><a class="text-white text-decoration-none" href="#">Inicio</a></li>
+          <li class="breadcrumb-item active text-white-50" aria-current="page">Calidad en la Gestión</li>
+        </ol>
+      </nav>
+      <div class="row align-items-center g-5">
+        <div class="col-lg-7 animate__animated animate__fadeInLeft">
+          <span class="badge rounded-pill text-bg-warning text-dark mb-3 px-3 py-2"><i class="bi bi-shield-check me-1"></i> Sistema de garantía interno de calidad</span>
+          <h1 class="hero-title mb-4">Calidad en la gestión</h1>
+          <p class="lead fs-4 text-white-75 mb-4">Compromiso institucional con la satisfacción de los clientes, la mejora continua de procesos, el cumplimiento de políticas y la excelencia académica.</p>
+          <div class="d-flex flex-wrap gap-3">
+            <a href="#gestion" class="btn btn-light btn-lg rounded-pill fw-bold px-4"><i class="bi bi-arrow-down-circle me-2"></i>Explorar</a>
+            <button class="btn btn-outline-light btn-lg rounded-pill fw-bold px-4" data-bs-toggle="modal" data-bs-target="#qualityModal"><i class="bi bi-play-circle me-2"></i>Conocer modelo</button>
+          </div>
+        </div>
+        <div class="col-lg-5 animate__animated animate__fadeInRight">
+          <div class="glass-card p-4">
+            <div id="heroCarousel" class="carousel slide quality-carousel" data-bs-ride="carousel">
+              <div class="carousel-indicators">
+                <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="0" class="active"></button>
+                <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="1"></button>
+                <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="2"></button>
+              </div>
+              <div class="carousel-inner rounded-5">
+                <div class="carousel-item active p-4 text-center">
+                  <i class="bi bi-patch-check display-1 text-warning"></i>
+                  <h3 class="mt-4 fw-black">Certificaciones</h3>
+                  <p class="text-white-50">Seguimiento, evaluación y fortalecimiento de estándares institucionales.</p>
+                </div>
+                <div class="carousel-item p-4 text-center">
+                  <i class="bi bi-arrow-repeat display-1 text-warning"></i>
+                  <h3 class="mt-4 fw-black">Mejora continua</h3>
+                  <p class="text-white-50">Optimización permanente de procesos académicos y administrativos.</p>
+                </div>
+                <div class="carousel-item p-4 text-center">
+                  <i class="bi bi-trophy display-1 text-warning"></i>
+                  <h3 class="mt-4 fw-black">Reconocimientos</h3>
+                  <p class="text-white-50">Impulso a premios, buenas prácticas y cultura de excelencia.</p>
+                </div>
+              </div>
+              <button class="carousel-control-prev" type="button" data-bs-target="#heroCarousel" data-bs-slide="prev"><span class="carousel-control-prev-icon"></span></button>
+              <button class="carousel-control-next" type="button" data-bs-target="#heroCarousel" data-bs-slide="next"><span class="carousel-control-next-icon"></span></button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="soft-section py-5">
+    <div class="container py-5">
+      <div class="alert alert-success alert-dismissible fade show rounded-4 shadow-sm border-0" role="alert">
+        <strong><i class="bi bi-info-circle me-2"></i>Nota institucional:</strong> Esta propuesta visual reorganiza la información para hacerla más clara, moderna y navegable.
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+      </div>
+
+      <div class="row g-4">
+        <aside class="col-lg-3 d-none d-lg-block">
+          <div id="qualitySpy" class="list-group sticky-panel shadow-sm rounded-4 overflow-hidden">
+            <a class="list-group-item list-group-item-action" href="#gestion">Gestión</a>
+            <a class="list-group-item list-group-item-action" href="#indicadores">Indicadores</a>
+            <a class="list-group-item list-group-item-action" href="#certificaciones">Certificaciones</a>
+            <a class="list-group-item list-group-item-action" href="#mejora">Mejora</a>
+            <a class="list-group-item list-group-item-action" href="#contacto">Contacto</a>
+          </div>
+        </aside>
+        <section class="col-lg-9">
+          <section id="gestion" class="mb-5">
+            <span class="section-kicker">Departamento</span>
+            <h2 class="display-5 fw-black mb-4">Una gestión enfocada en excelencia, control y mejora</h2>
+            <div class="row g-4">
+              <div class="col-md-4">
+                <div class="card feature-card h-100 p-4">
+                  <div class="icon-bubble mb-4"><i class="bi bi-clipboard2-check"></i></div>
+                  <h5 class="fw-bold">Políticas y procedimientos</h5>
+                  <p class="text-secondary">Supervisión del cumplimiento institucional y documentación de procesos.</p>
+                  <span class="badge text-bg-success align-self-start">Control interno</span>
+                </div>
+              </div>
+              <div class="col-md-4">
+                <div class="card feature-card h-100 p-4">
+                  <div class="icon-bubble mb-4"><i class="bi bi-people"></i></div>
+                  <h5 class="fw-bold">Satisfacción del cliente</h5>
+                  <p class="text-secondary">Atención a necesidades, percepción del servicio y cultura de calidad.</p>
+                  <span class="badge text-bg-warning text-dark align-self-start">Experiencia</span>
+                </div>
+              </div>
+              <div class="col-md-4">
+                <div class="card feature-card h-100 p-4 position-relative">
+                  <span class="award-ribbon">PRO</span>
+                  <div class="icon-bubble mb-4"><i class="bi bi-stars"></i></div>
+                  <h5 class="fw-bold">Reconocimientos</h5>
+                  <p class="text-secondary">Gestión de premios, certificaciones y evidencias de desempeño.</p>
+                  <span class="badge text-bg-dark align-self-start">Excelencia</span>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section id="indicadores" class="mb-5">
+            <div class="gradient-box p-4 p-lg-5">
+              <div class="row g-4 align-items-center position-relative">
+                <div class="col-lg-5">
+                  <span class="badge text-bg-warning text-dark mb-3">Dashboard de calidad</span>
+                  <h2 class="fw-black display-6">Indicadores visuales de gestión</h2>
+                  <p class="text-white-50">Panel diseñado para representar de forma moderna los avances de calidad, certificaciones y mejora institucional.</p>
+                  <button class="btn btn-light rounded-pill fw-bold" id="liveToastBtn"><i class="bi bi-bell me-2"></i>Mostrar actualización</button>
+                </div>
+                <div class="col-lg-7">
+                  <div class="row g-3">
+                    <div class="col-sm-6">
+                      <div class="bg-white text-dark rounded-4 p-4 shadow-sm">
+                        <div class="metric">98%</div>
+                        <p class="mb-2 text-secondary">Seguimiento de procesos</p>
+                        <div class="progress" role="progressbar"><div class="progress-bar bg-success progress-bar-striped progress-bar-animated" style="width:98%"></div></div>
+                      </div>
+                    </div>
+                    <div class="col-sm-6">
+                      <div class="bg-white text-dark rounded-4 p-4 shadow-sm">
+                        <div class="metric">4.8</div>
+                        <p class="mb-2 text-secondary">Satisfacción estimada</p>
+                        <div class="progress" role="progressbar"><div class="progress-bar bg-warning progress-bar-striped progress-bar-animated" style="width:92%"></div></div>
+                      </div>
+                    </div>
+                    <div class="col-sm-6">
+                      <div class="bg-white text-dark rounded-4 p-4 shadow-sm">
+                        <div class="metric">12</div>
+                        <p class="mb-2 text-secondary">Procesos monitoreados</p>
+                        <div class="progress" role="progressbar"><div class="progress-bar bg-info progress-bar-striped progress-bar-animated" style="width:78%"></div></div>
+                      </div>
+                    </div>
+                    <div class="col-sm-6">
+                      <div class="bg-white text-dark rounded-4 p-4 shadow-sm">
+                        <div class="metric">24/7</div>
+                        <p class="mb-2 text-secondary">Cultura de mejora</p>
+                        <div class="spinner-grow spinner-grow-sm text-success" role="status"></div>
+                        <span class="small text-secondary ms-2">Monitoreo activo</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section id="certificaciones" class="mb-5">
+            <div class="d-flex justify-content-between align-items-end flex-wrap gap-3 mb-4">
+              <div>
+                <span class="section-kicker">Calidad documentada</span>
+                <h2 class="display-6 fw-black mb-0">Certificaciones, premios y evidencias</h2>
+              </div>
+              <div class="btn-group" role="group" aria-label="Filtros">
+                <input type="radio" class="btn-check" name="qualityFilter" id="btnCert" autocomplete="off" checked>
+                <label class="btn btn-outline-itla" for="btnCert">Certificaciones</label>
+                <input type="radio" class="btn-check" name="qualityFilter" id="btnPrem" autocomplete="off">
+                <label class="btn btn-outline-itla" for="btnPrem">Premios</label>
+                <input type="radio" class="btn-check" name="qualityFilter" id="btnProc" autocomplete="off">
+                <label class="btn btn-outline-itla" for="btnProc">Procesos</label>
+              </div>
+            </div>
+
+            <ul class="nav nav-pills mb-3 gap-2" id="pills-tab" role="tablist">
+              <li class="nav-item" role="presentation"><button class="nav-link active rounded-pill" data-bs-toggle="pill" data-bs-target="#pills-map" type="button">Mapa</button></li>
+              <li class="nav-item" role="presentation"><button class="nav-link rounded-pill" data-bs-toggle="pill" data-bs-target="#pills-table" type="button">Tabla</button></li>
+              <li class="nav-item" role="presentation"><button class="nav-link rounded-pill" data-bs-toggle="pill" data-bs-target="#pills-video" type="button">Visual</button></li>
+            </ul>
+            <div class="tab-content">
+              <div class="tab-pane fade show active" id="pills-map">
+                <div class="timeline py-2">
+                  <div class="timeline-item"><span class="timeline-dot"></span><div class="card feature-card p-4"><h5 class="fw-bold">1. Diagnóstico de procesos</h5><p class="mb-0 text-secondary">Revisión de cumplimiento, riesgos, oportunidades y documentación institucional.</p></div></div>
+                  <div class="timeline-item"><span class="timeline-dot"></span><div class="card feature-card p-4"><h5 class="fw-bold">2. Implementación y seguimiento</h5><p class="mb-0 text-secondary">Ejecución de acciones de mejora con responsables, evidencias e indicadores.</p></div></div>
+                  <div class="timeline-item"><span class="timeline-dot"></span><div class="card feature-card p-4"><h5 class="fw-bold">3. Reconocimiento y mejora</h5><p class="mb-0 text-secondary">Preparación para certificaciones, auditorías, premios y sostenibilidad del sistema.</p></div></div>
+                </div>
+              </div>
+              <div class="tab-pane fade" id="pills-table">
+                <div class="table-responsive process-table shadow-sm">
+                  <table class="table table-hover align-middle mb-0">
+                    <thead><tr><th>Área</th><th>Responsabilidad</th><th>Estado</th><th>Prioridad</th></tr></thead>
+                    <tbody>
+                      <tr><td>Certificaciones</td><td>Gestión documental y evidencias</td><td><span class="badge text-bg-success">Activo</span></td><td>Alta</td></tr>
+                      <tr><td>Procesos</td><td>Mejora continua y seguimiento</td><td><span class="badge text-bg-primary">En revisión</span></td><td>Media</td></tr>
+                      <tr><td>Reconocimientos</td><td>Preparación institucional</td><td><span class="badge text-bg-warning text-dark">Planificado</span></td><td>Alta</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+              <div class="tab-pane fade" id="pills-video">
+                <div class="ratio ratio-16x9 ratio-card bg-dark">
+                  <div class="d-flex flex-column align-items-center justify-content-center text-white text-center p-5">
+                    <i class="bi bi-diagram-3 display-1 text-warning"></i>
+                    <h3 class="mt-3">Modelo visual de calidad</h3>
+                    <p class="text-white-50">Espacio reservado para video institucional, infografía o presentación interactiva.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section id="mejora" class="mb-5">
+            <span class="section-kicker">Mejora continua</span>
+            <h2 class="display-6 fw-black mb-4">Preguntas frecuentes y controles</h2>
+            <div class="accordion accordion-flush shadow-sm rounded-4 overflow-hidden" id="qualityAccordion">
+              <div class="accordion-item">
+                <h2 class="accordion-header"><button class="accordion-button fw-bold" type="button" data-bs-toggle="collapse" data-bs-target="#q1">¿Qué hace el Departamento de Calidad en la Gestión?</button></h2>
+                <div id="q1" class="accordion-collapse collapse show" data-bs-parent="#qualityAccordion"><div class="accordion-body">Vela por el sistema de garantía interno de calidad, el cumplimiento de políticas, procedimientos institucionales y la mejora continua de procesos.</div></div>
+              </div>
+              <div class="accordion-item">
+                <h2 class="accordion-header"><button class="accordion-button collapsed fw-bold" type="button" data-bs-toggle="collapse" data-bs-target="#q2">¿Qué actividades principales se destacan?</button></h2>
+                <div id="q2" class="accordion-collapse collapse" data-bs-parent="#qualityAccordion"><div class="accordion-body">Certificaciones de calidad, reconocimientos, premios institucionales, evaluación de procesos y generación de evidencias.</div></div>
+              </div>
+              <div class="accordion-item">
+                <h2 class="accordion-header"><button class="accordion-button collapsed fw-bold" type="button" data-bs-toggle="collapse" data-bs-target="#q3">¿Cómo se representa la mejora continua?</button></h2>
+                <div id="q3" class="accordion-collapse collapse" data-bs-parent="#qualityAccordion"><div class="accordion-body">Mediante indicadores, auditorías, análisis de oportunidades, planes de acción y seguimiento periódico.</div></div>
+              </div>
+            </div>
+
+            <div class="row g-4 mt-4">
+              <div class="col-md-6">
+                <div class="card feature-card p-4 h-100">
+                  <h5 class="fw-bold mb-3"><i class="bi bi-lightning-charge-fill text-warning me-2"></i>Acciones rápidas</h5>
+                  <div class="d-grid gap-2">
+                    <button class="btn btn-outline-itla" data-bs-toggle="popover" data-bs-title="Auditoría" data-bs-content="Permite verificar cumplimiento y generar oportunidades de mejora.">Ver auditorías</button>
+                    <button class="btn btn-outline-itla" data-bs-toggle="tooltip" data-bs-title="Documento sugerido para procesos internos">Descargar procedimiento</button>
+                    <button class="btn btn-itla mini-pulse" data-bs-toggle="collapse" data-bs-target="#miniCollapse">Mostrar checklist</button>
+                  </div>
+                  <div class="collapse mt-3" id="miniCollapse">
+                    <div class="card card-body border-0 bg-light rounded-4">
+                      <div class="form-check"><input class="form-check-input" type="checkbox" checked><label class="form-check-label">Política revisada</label></div>
+                      <div class="form-check"><input class="form-check-input" type="checkbox" checked><label class="form-check-label">Evidencia cargada</label></div>
+                      <div class="form-check"><input class="form-check-input" type="checkbox"><label class="form-check-label">Plan aprobado</label></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="card feature-card p-4 h-100">
+                  <h5 class="fw-bold mb-3"><i class="bi bi-hourglass-split text-success me-2"></i>Carga de datos</h5>
+                  <p class="placeholder-glow">
+                    <span class="placeholder col-7"></span>
+                    <span class="placeholder col-4"></span>
+                    <span class="placeholder col-4"></span>
+                    <span class="placeholder col-6"></span>
+                    <span class="placeholder col-8"></span>
+                  </p>
+                  <div class="d-flex align-items-center gap-2"><div class="spinner-border text-success spinner-border-sm"></div><span class="text-secondary">Simulación de reporte de calidad...</span></div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section id="contacto" class="mb-5">
+            <div class="card feature-card p-4 p-lg-5">
+              <div class="row g-4 align-items-center">
+                <div class="col-lg-5">
+                  <span class="section-kicker">Comunicación</span>
+                  <h2 class="fw-black">Consulta de calidad</h2>
+                  <p class="text-secondary">Formulario visual para canalizar dudas, solicitudes o sugerencias relacionadas con calidad institucional.</p>
+                  <div class="d-flex gap-2 flex-wrap">
+                    <span class="badge rounded-pill text-bg-success">Atención</span>
+                    <span class="badge rounded-pill text-bg-warning text-dark">Seguimiento</span>
+                    <span class="badge rounded-pill text-bg-dark">Evidencia</span>
+                  </div>
+                </div>
+                <div class="col-lg-7">
+                  <form class="needs-validation" novalidate>
+                    <div class="row g-3">
+                      <div class="col-md-6 form-floating"><input type="text" class="form-control" id="nombre" placeholder="Nombre" required><label for="nombre">Nombre completo</label><div class="invalid-feedback">Campo requerido.</div></div>
+                      <div class="col-md-6 form-floating"><input type="email" class="form-control" id="correo" placeholder="Correo" required><label for="correo">Correo institucional</label><div class="invalid-feedback">Correo requerido.</div></div>
+                      <div class="col-12 input-group"><span class="input-group-text"><i class="bi bi-tag"></i></span><select class="form-select" required><option value="">Tipo de solicitud...</option><option>Certificación</option><option>Proceso</option><option>Reconocimiento</option><option>Mejora continua</option></select><div class="invalid-feedback">Seleccione una opción.</div></div>
+                      <div class="col-12 form-floating"><textarea class="form-control" placeholder="Mensaje" id="mensaje" style="height:120px" required></textarea><label for="mensaje">Mensaje</label><div class="invalid-feedback">Escriba un mensaje.</div></div>
+                      <div class="col-12 d-flex justify-content-between align-items-center flex-wrap gap-3">
+                        <div class="form-check form-switch"><input class="form-check-input" type="checkbox" role="switch" id="switchCheck" checked><label class="form-check-label" for="switchCheck">Enviar copia</label></div>
+                        <button class="btn btn-itla" type="submit"><i class="bi bi-send me-2"></i>Enviar solicitud</button>
+                      </div>
+                    </div>
+                  </form>
+                </div>
+              </div>
+            </div>
+          </section>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer-premium py-5">
+    <div class="container">
+      <div class="row g-4 align-items-center">
+        <div class="col-md-6"><h4 class="fw-black">ITLA | Calidad en la Gestión</h4><p class="mb-0 text-white-50">Rediseño premium con Bootstrap, animaciones, componentes interactivos y enfoque institucional.</p></div>
+        <div class="col-md-6 text-md-end">
+          <nav aria-label="Paginación de secciones">
+            <ul class="pagination justify-content-md-end mb-0">
+              <li class="page-item"><a class="page-link" href="#inicio">Inicio</a></li>
+              <li class="page-item"><a class="page-link" href="#gestion">1</a></li>
+              <li class="page-item"><a class="page-link" href="#indicadores">2</a></li>
+              <li class="page-item"><a class="page-link" href="#contacto">Final</a></li>
+            </ul>
+          </nav>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <div class="modal fade" id="qualityModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+      <div class="modal-content rounded-5 border-0 shadow-lg overflow-hidden">
+        <div class="modal-header text-bg-success border-0 p-4">
+          <h5 class="modal-title fw-bold"><i class="bi bi-gem me-2"></i>Sistema de Garantía Interno de Calidad</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body p-4 p-lg-5">
+          <p class="lead">El Departamento de Calidad en la Gestión se encarga de velar por el cumplimiento de políticas, procedimientos y procesos institucionales, impulsando certificaciones, premios y mejora continua.</p>
+          <div class="row g-3">
+            <div class="col-md-4"><div class="border rounded-4 p-3 h-100"><i class="bi bi-check2-circle text-success fs-2"></i><h6 class="fw-bold mt-2">Control</h6><p class="small text-secondary mb-0">Seguimiento documental y cumplimiento.</p></div></div>
+            <div class="col-md-4"><div class="border rounded-4 p-3 h-100"><i class="bi bi-arrow-repeat text-success fs-2"></i><h6 class="fw-bold mt-2">Mejora</h6><p class="small text-secondary mb-0">Optimización constante de procesos.</p></div></div>
+            <div class="col-md-4"><div class="border rounded-4 p-3 h-100"><i class="bi bi-trophy text-success fs-2"></i><h6 class="fw-bold mt-2">Reconocimiento</h6><p class="small text-secondary mb-0">Certificaciones y buenas prácticas.</p></div></div>
+          </div>
+        </div>
+        <div class="modal-footer border-0 p-4"><button class="btn btn-itla" data-bs-dismiss="modal">Entendido</button></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-container position-fixed bottom-0 end-0 p-3">
+    <div id="liveToast" class="toast rounded-4 border-0 shadow-lg" role="alert">
+      <div class="toast-header text-bg-success rounded-top-4">
+        <i class="bi bi-check-circle me-2"></i><strong class="me-auto">Calidad actualizada</strong><small>Ahora</small>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="toast"></button>
+      </div>
+      <div class="toast-body">Los indicadores visuales se han actualizado correctamente.</div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    const tooltipTriggerList = document.querySelectorAll('[data-bs-toggle="tooltip"]');
+    [...tooltipTriggerList].map(el => new bootstrap.Tooltip(el));
+    const popoverTriggerList = document.querySelectorAll('[data-bs-toggle="popover"]');
+    [...popoverTriggerList].map(el => new bootstrap.Popover(el));
+    const toastBtn = document.getElementById('liveToastBtn');
+    const toastEl = document.getElementById('liveToast');
+    if(toastBtn){toastBtn.addEventListener('click', () => bootstrap.Toast.getOrCreateInstance(toastEl).show());}
+    (() => {
+      'use strict';
+      const forms = document.querySelectorAll('.needs-validation');
+      Array.from(forms).forEach(form => {
+        form.addEventListener('submit', event => {
+          if (!form.checkValidity()) {event.preventDefault();event.stopPropagation();}
+          else {event.preventDefault(); bootstrap.Toast.getOrCreateInstance(toastEl).show();}
+          form.classList.add('was-validated');
+        }, false);
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="es-DO">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Historia - ITLA | Rediseño Bootstrap</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+
+  <style>
+    :root{
+      --verde:#0f9d58;
+      --verde-oscuro:#063d2b;
+      --verde-claro:#23c977;
+      --fondo:#f4fbf7;
+      --texto:#1d2b24;
+    }
+
+    body{
+      font-family: "Segoe UI", Arial, sans-serif;
+      background: var(--fondo);
+      color: var(--texto);
+      overflow-x:hidden;
+    }
+
+    .navbar{
+      background: rgba(6,61,43,.95);
+      backdrop-filter: blur(12px);
+    }
+
+    .navbar-brand img{height:42px}
+    .nav-link{font-weight:600}
+    .nav-link:hover{color:var(--verde-claro)!important}
+
+    .hero-historia{
+      min-height: 82vh;
+      background:
+        linear-gradient(135deg, rgba(6,61,43,.92), rgba(15,157,88,.72)),
+        url("https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?auto=format&fit=crop&w=1600&q=80");
+      background-size: cover;
+      background-position:center;
+      display:flex;
+      align-items:center;
+      position:relative;
+      color:white;
+      overflow:hidden;
+    }
+
+    .hero-historia::after{
+      content:"";
+      position:absolute;
+      inset:auto -10% -25% -10%;
+      height:260px;
+      background:white;
+      transform:rotate(-4deg);
+      border-radius:50% 50% 0 0;
+    }
+
+    .hero-content{position:relative;z-index:2}
+    .badge-soft{
+      background:rgba(255,255,255,.18);
+      border:1px solid rgba(255,255,255,.35);
+      color:white;
+      backdrop-filter: blur(8px);
+    }
+
+    .btn-verde{
+      background:var(--verde-claro);
+      color:white;
+      border:none;
+      box-shadow:0 12px 30px rgba(35,201,119,.28);
+    }
+    .btn-verde:hover{
+      background:#18a965;
+      color:white;
+      transform:translateY(-2px);
+    }
+
+    .section-title{
+      color:var(--verde-oscuro);
+      font-weight:800;
+    }
+
+    .timeline{
+      position:relative;
+      padding-left:1rem;
+    }
+
+    .timeline::before{
+      content:"";
+      position:absolute;
+      left:24px;
+      top:0;
+      width:4px;
+      height:100%;
+      background:linear-gradient(var(--verde), var(--verde-claro));
+      border-radius:10px;
+    }
+
+    .timeline-item{
+      position:relative;
+      margin-bottom:2rem;
+      padding-left:4.2rem;
+    }
+
+    .timeline-icon{
+      position:absolute;
+      left:0;
+      top:0;
+      width:52px;
+      height:52px;
+      border-radius:50%;
+      background:white;
+      color:var(--verde);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-size:1.4rem;
+      box-shadow:0 10px 30px rgba(15,157,88,.25);
+      border:3px solid var(--verde-claro);
+      z-index:2;
+    }
+
+    .timeline-card{
+      border:0;
+      border-radius:22px;
+      box-shadow:0 16px 40px rgba(6,61,43,.08);
+      transition:.35s ease;
+      overflow:hidden;
+    }
+
+    .timeline-card:hover{
+      transform:translateY(-8px) scale(1.01);
+      box-shadow:0 22px 55px rgba(6,61,43,.16);
+    }
+
+    .year-pill{
+      background:linear-gradient(135deg,var(--verde),var(--verde-claro));
+      color:white;
+      border-radius:100px;
+      padding:.45rem 1rem;
+      font-weight:700;
+      display:inline-block;
+      margin-bottom:.8rem;
+    }
+
+    .accordion-button:not(.collapsed){
+      background:#e7f8ef;
+      color:var(--verde-oscuro);
+      box-shadow:none;
+    }
+
+    .accordion-button:focus{
+      border-color:var(--verde);
+      box-shadow:0 0 0 .25rem rgba(15,157,88,.18);
+    }
+
+    .stat-card{
+      border:0;
+      border-radius:24px;
+      background:white;
+      box-shadow:0 15px 45px rgba(6,61,43,.08);
+      transition:.3s;
+    }
+    .stat-card:hover{transform:translateY(-6px)}
+    .stat-icon{
+      width:60px;height:60px;border-radius:18px;
+      background:#e6f7ee;color:var(--verde);
+      display:flex;align-items:center;justify-content:center;
+      font-size:1.8rem;margin:auto auto 1rem;
+    }
+
+    .cta{
+      background:linear-gradient(135deg,var(--verde-oscuro),var(--verde));
+      border-radius:32px;
+      color:white;
+      overflow:hidden;
+      position:relative;
+    }
+
+    .cta::before{
+      content:"";
+      position:absolute;
+      width:300px;height:300px;
+      border-radius:50%;
+      background:rgba(255,255,255,.1);
+      right:-90px;top:-110px;
+    }
+
+    footer{
+      background:#05291d;
+      color:white;
+    }
+
+    .reveal{
+      opacity:0;
+      transform:translateY(35px);
+      transition:all .8s ease;
+    }
+
+    .reveal.show{
+      opacity:1;
+      transform:translateY(0);
+    }
+
+    @media(max-width:768px){
+      .hero-historia{min-height:70vh;text-align:center}
+      .timeline::before{left:18px}
+      .timeline-icon{width:42px;height:42px;font-size:1.1rem}
+      .timeline-item{padding-left:3.3rem}
+    }
+  </style>
+</head>
+
+<body>
+
+
+<style id="itla-global-nav-style">
+.itla-global-launcher{position:fixed;left:1rem;bottom:1rem;z-index:2050;display:flex;gap:.5rem;align-items:center}
+.itla-global-launcher .btn{box-shadow:0 14px 34px rgba(0,0,0,.25);border-radius:999px}
+.itla-global-panel a{text-decoration:none}
+.itla-global-mini{position:fixed;left:1rem;bottom:4.7rem;z-index:2049;max-width:320px}
+@media(max-width:576px){.itla-global-mini{display:none}.itla-global-launcher{left:.75rem;bottom:.75rem}}
+</style>
+<div class="itla-global-launcher">
+  <button class="btn btn-success px-3" type="button" data-bs-toggle="offcanvas" data-bs-target="#itlaGlobalMenu" aria-controls="itlaGlobalMenu">
+    <i class="bi bi-grid-3x3-gap-fill me-1"></i> Páginas
+  </button>
+  <a class="btn btn-warning px-3" href="index.html"><i class="bi bi-house-fill me-1"></i> Inicio</a>
+</div>
+<div class="offcanvas offcanvas-start itla-global-panel" tabindex="-1" id="itlaGlobalMenu" aria-labelledby="itlaGlobalMenuLabel">
+  <div class="offcanvas-header text-bg-success">
+    <h5 class="offcanvas-title" id="itlaGlobalMenuLabel">Navegación del proyecto</h5>
+    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" aria-label="Cerrar"></button>
+  </div>
+  <div class="offcanvas-body">
+    <div class="list-group list-group-flush rounded-4 overflow-hidden shadow-sm">
+      <a class="list-group-item list-group-item-action d-flex justify-content-between align-items-center" href="index.html"><span>Inicio</span><i class="bi bi-arrow-right"></i></a>
+<a class="list-group-item list-group-item-action d-flex justify-content-between align-items-center" href="quienes-somos.html"><span>Quiénes somos</span><i class="bi bi-arrow-right"></i></a>
+<a class="list-group-item list-group-item-action d-flex justify-content-between align-items-center" href="historia.html"><span>Historia</span><i class="bi bi-arrow-right"></i></a>
+<a class="list-group-item list-group-item-action d-flex justify-content-between align-items-center" href="oferta-academica.html"><span>Oferta Académica</span><i class="bi bi-arrow-right"></i></a>
+<a class="list-group-item list-group-item-action d-flex justify-content-between align-items-center" href="cafe-digital.html"><span>Café Digital</span><i class="bi bi-arrow-right"></i></a>
+<a class="list-group-item list-group-item-action d-flex justify-content-between align-items-center" href="contactos.html"><span>Contactos</span><i class="bi bi-arrow-right"></i></a>
+<a class="list-group-item list-group-item-action d-flex justify-content-between align-items-center" href="transparencia.html"><span>Transparencia</span><i class="bi bi-arrow-right"></i></a>
+<a class="list-group-item list-group-item-action d-flex justify-content-between align-items-center" href="gestion-docente.html"><span>Gestión Docente</span><i class="bi bi-arrow-right"></i></a>
+<a class="list-group-item list-group-item-action d-flex justify-content-between align-items-center" href="rectoria.html"><span>Rectoría</span><i class="bi bi-arrow-right"></i></a>
+<a class="list-group-item list-group-item-action d-flex justify-content-between align-items-center" href="calidad-gestion.html"><span>Calidad</span><i class="bi bi-arrow-right"></i></a>
+    </div>
+    <div class="alert alert-success mt-3 mb-0"><i class="bi bi-check-circle-fill me-2"></i>Estas páginas están interconectadas de forma local.</div>
+  </div>
+</div>
+
+
+<nav class="navbar navbar-expand-lg navbar-dark fixed-top shadow-sm">
+  <div class="container">
+    <a class="navbar-brand fw-bold d-flex align-items-center gap-2" href="index.html">
+      <img src="https://itla.edu.do/wp-content/uploads/2025/02/logo-itla-blanco.png" alt="Logo ITLA">
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menuPrincipal">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="menuPrincipal">
+      <ul class="navbar-nav ms-auto align-items-lg-center">
+        <li class="nav-item"><a class="nav-link" href="index.html">Inicio</a></li>
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle active" href="#" role="button" data-bs-toggle="dropdown">Sobre ITLA</a>
+          <ul class="dropdown-menu dropdown-menu-end shadow border-0 rounded-4">
+            <li><a class="dropdown-item" href="#">Quiénes somos</a></li>
+            <li><a class="dropdown-item active" href="#">Historia</a></li>
+            <li><a class="dropdown-item" href="#">Rectoría</a></li>
+          </ul>
+        </li>
+        <li class="nav-item"><a class="nav-link" href="#">Oferta Académica</a></li>
+        <li class="nav-item"><a class="nav-link" href="#">Contacto</a></li>
+        <li class="nav-item ms-lg-3">
+          <button class="btn btn-verde rounded-pill px-4" data-bs-toggle="modal" data-bs-target="#modalBuscar">
+            <i class="bi bi-search"></i> Buscar
+          </button>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<header class="hero-historia">
+  <div class="container hero-content">
+    <div class="row align-items-center">
+      <div class="col-lg-8">
+        <span class="badge badge-soft rounded-pill px-3 py-2 mb-3 animate__animated animate__fadeInDown">
+          Historia institucional
+        </span>
+        <h1 class="display-3 fw-bold animate__animated animate__fadeInLeft">Historia del ITLA</h1>
+        <p class="lead mt-3 mb-4 animate__animated animate__fadeInUp">
+          Una línea de tiempo moderna que presenta la evolución del Instituto Tecnológico de las Américas como referente de educación tecnológica en República Dominicana.
+        </p>
+        <a href="#linea-tiempo" class="btn btn-verde btn-lg rounded-pill px-5 animate__animated animate__pulse animate__infinite">
+          Ver recorrido histórico
+        </a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="py-5 bg-white">
+    <div class="container">
+      <div class="row g-4 text-center">
+        <div class="col-md-4 reveal">
+          <div class="stat-card p-4 h-100">
+            <div class="stat-icon"><i class="bi bi-calendar-event"></i></div>
+            <h3 class="fw-bold text-success">2000</h3>
+            <p class="mb-0">Constitución formal mediante decreto presidencial.</p>
+          </div>
+        </div>
+        <div class="col-md-4 reveal">
+          <div class="stat-card p-4 h-100">
+            <div class="stat-icon"><i class="bi bi-building"></i></div>
+            <h3 class="fw-bold text-success">2001</h3>
+            <p class="mb-0">Inicio oficial de operaciones académicas e institucionales.</p>
+          </div>
+        </div>
+        <div class="col-md-4 reveal">
+          <div class="stat-card p-4 h-100">
+            <div class="stat-icon"><i class="bi bi-cpu"></i></div>
+            <h3 class="fw-bold text-success">Futuro</h3>
+            <p class="mb-0">Formación tecnológica orientada a innovación y empleabilidad.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="linea-tiempo" class="py-5">
+    <div class="container">
+      <div class="text-center mb-5 reveal">
+        <span class="text-success fw-bold text-uppercase">Efecto destacado Bootstrap</span>
+        <h2 class="section-title display-6">Timeline con Accordion interactivo</h2>
+        <p class="text-muted">Para esta página se destaca el componente Accordion de Bootstrap combinado con tarjetas animadas.</p>
+      </div>
+
+      <div class="timeline">
+        <div class="timeline-item reveal">
+          <div class="timeline-icon"><i class="bi bi-flag"></i></div>
+          <div class="card timeline-card">
+            <div class="card-body p-4">
+              <span class="year-pill">2000 - 2001</span>
+              <h4 class="fw-bold">Constitución e inicio formal</h4>
+              <p>El Instituto Tecnológico de las Américas quedó constituido como institución pública mediante el Decreto No. 422-00, iniciando formalmente su recorrido como centro orientado a la formación tecnológica.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="timeline-item reveal">
+          <div class="timeline-icon"><i class="bi bi-laptop"></i></div>
+          <div class="card timeline-card">
+            <div class="card-body p-4">
+              <span class="year-pill">Expansión académica</span>
+              <h4 class="fw-bold">Desarrollo de áreas tecnológicas</h4>
+              <p>La institución fortaleció su modelo educativo con programas vinculados a software, redes, multimedia, mecatrónica y otras áreas de alta demanda tecnológica.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="timeline-item reveal">
+          <div class="timeline-icon"><i class="bi bi-people"></i></div>
+          <div class="card timeline-card">
+            <div class="card-body p-4">
+              <span class="year-pill">Impacto social</span>
+              <h4 class="fw-bold">Formación para la empleabilidad</h4>
+              <p>El ITLA se consolidó como un espacio de preparación práctica, conectando la educación técnica superior con las necesidades del sector productivo nacional.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="timeline-item reveal">
+          <div class="timeline-icon"><i class="bi bi-rocket-takeoff"></i></div>
+          <div class="card timeline-card">
+            <div class="card-body p-4">
+              <span class="year-pill">Actualidad</span>
+              <h4 class="fw-bold">Innovación y transformación digital</h4>
+              <p>Actualmente, el instituto mantiene su esencia tecnológica y continúa adaptándose a los cambios del mercado, promoviendo innovación, competencias digitales y crecimiento profesional.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-5 bg-white">
+    <div class="container">
+      <div class="row align-items-center g-5">
+        <div class="col-lg-5 reveal">
+          <h2 class="section-title">Resumen interactivo</h2>
+          <p class="text-muted">Este bloque usa Accordion para presentar la información de forma más limpia y profesional, sin saturar visualmente al usuario.</p>
+        </div>
+        <div class="col-lg-7 reveal">
+          <div class="accordion shadow-sm rounded-4 overflow-hidden" id="accordionHistoria">
+            <div class="accordion-item border-0">
+              <h2 class="accordion-header">
+                <button class="accordion-button fw-bold" type="button" data-bs-toggle="collapse" data-bs-target="#historiaUno">
+                  ¿Cómo inició el ITLA?
+                </button>
+              </h2>
+              <div id="historiaUno" class="accordion-collapse collapse show" data-bs-parent="#accordionHistoria">
+                <div class="accordion-body">
+                  Como una institución pública enfocada en educación tecnológica, creada para responder a las necesidades de formación especializada del país.
+                </div>
+              </div>
+            </div>
+            <div class="accordion-item border-0">
+              <h2 class="accordion-header">
+                <button class="accordion-button collapsed fw-bold" type="button" data-bs-toggle="collapse" data-bs-target="#historiaDos">
+                  ¿Cuál es su enfoque principal?
+                </button>
+              </h2>
+              <div id="historiaDos" class="accordion-collapse collapse" data-bs-parent="#accordionHistoria">
+                <div class="accordion-body">
+                  Su enfoque está basado en la tecnología, la práctica profesional, la innovación y la preparación de talento humano para áreas técnicas de alta demanda.
+                </div>
+              </div>
+            </div>
+            <div class="accordion-item border-0">
+              <h2 class="accordion-header">
+                <button class="accordion-button collapsed fw-bold" type="button" data-bs-toggle="collapse" data-bs-target="#historiaTres">
+                  ¿Qué representa actualmente?
+                </button>
+              </h2>
+              <div id="historiaTres" class="accordion-collapse collapse" data-bs-parent="#accordionHistoria">
+                <div class="accordion-body">
+                  Representa una referencia nacional en formación tecnológica, con una identidad institucional orientada a calidad, innovación y desarrollo profesional.
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-5">
+    <div class="container">
+      <div class="cta p-5 shadow reveal">
+        <div class="row align-items-center position-relative">
+          <div class="col-lg-8">
+            <h2 class="fw-bold">Una historia conectada con el futuro</h2>
+            <p class="mb-lg-0">Este rediseño mantiene la esencia institucional, pero mejora la presentación visual con Bootstrap, color verde, animaciones y componentes interactivos.</p>
+          </div>
+          <div class="col-lg-4 text-lg-end mt-4 mt-lg-0">
+            <button class="btn btn-light rounded-pill px-4 py-2" data-bs-toggle="offcanvas" data-bs-target="#offcanvasInfo">
+              Ver detalles del rediseño
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div class="modal fade" id="modalBuscar" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content border-0 rounded-4 shadow">
+      <div class="modal-header border-0">
+        <h5 class="modal-title fw-bold">Buscar en ITLA</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <input type="search" class="form-control form-control-lg rounded-pill" placeholder="¿Qué quieres buscar?">
+      </div>
+      <div class="modal-footer border-0">
+        <button class="btn btn-verde rounded-pill px-4">Buscar</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="offcanvas offcanvas-end" tabindex="-1" id="offcanvasInfo">
+  <div class="offcanvas-header">
+    <h5 class="offcanvas-title fw-bold text-success">Detalles del rediseño</h5>
+    <button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
+  </div>
+  <div class="offcanvas-body">
+    <p>Esta página usa como efecto principal un timeline animado más Accordion de Bootstrap.</p>
+    <ul>
+      <li>Paleta verde elegante.</li>
+      <li>Navbar fija con dropdown.</li>
+      <li>Modal de búsqueda.</li>
+      <li>Offcanvas informativo.</li>
+      <li>Animación al hacer scroll.</li>
+    </ul>
+  </div>
+</div>
+
+<footer class="py-4">
+  <div class="container d-flex flex-column flex-md-row justify-content-between align-items-center gap-3">
+    <p class="mb-0">© 2026 ITLA - Rediseño académico</p>
+    <div class="d-flex gap-3">
+      <i class="bi bi-facebook"></i>
+      <i class="bi bi-instagram"></i>
+      <i class="bi bi-youtube"></i>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+  const observer = new IntersectionObserver((entries)=>{
+    entries.forEach(entry=>{
+      if(entry.isIntersecting){
+        entry.target.classList.add('show');
+      }
+    });
+  },{threshold:.15});
+
+  document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+</script>
+</body>
+</html>

@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="es-DO">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Técnico Superior | ITLA Rediseño</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+
+  <style>
+    :root{
+      --itla-green:#0f9d58;
+      --itla-green-2:#19c37d;
+      --itla-dark:#062d22;
+      --itla-soft:#eefaf4;
+      --itla-accent:#b9ff66;
+      --text:#10231d;
+    }
+
+    *{scroll-behavior:smooth;}
+    body{
+      font-family: "Segoe UI", system-ui, sans-serif;
+      background: radial-gradient(circle at top left, rgba(25,195,125,.16), transparent 28%), #f7fbf9;
+      color:var(--text);
+      overflow-x:hidden;
+    }
+
+    .navbar{
+      background:rgba(6,45,34,.86);
+      backdrop-filter: blur(14px);
+      border-bottom:1px solid rgba(255,255,255,.12);
+    }
+    .navbar-brand img{height:42px;}
+    .nav-link{color:rgba(255,255,255,.86)!important;font-weight:600;}
+    .nav-link:hover{color:var(--itla-accent)!important;}
+    .btn-green{
+      background:linear-gradient(135deg,var(--itla-green),var(--itla-green-2));
+      color:#fff;
+      border:0;
+      box-shadow:0 14px 35px rgba(15,157,88,.28);
+    }
+    .btn-green:hover{color:#fff; transform:translateY(-2px);}
+    .btn-glass{
+      background:rgba(255,255,255,.13);
+      border:1px solid rgba(255,255,255,.25);
+      color:#fff;
+    }
+    .btn-glass:hover{background:#fff;color:var(--itla-dark);}
+
+    .hero{
+      position:relative;
+      min-height:100vh;
+      display:flex;
+      align-items:center;
+      color:white;
+      background:
+        linear-gradient(120deg, rgba(6,45,34,.94), rgba(15,157,88,.70)),
+        url('https://images.unsplash.com/photo-1519389950473-47ba0277781c?q=80&w=1800&auto=format&fit=crop') center/cover;
+      overflow:hidden;
+    }
+    .hero::before{
+      content:"";
+      position:absolute;
+      inset:-120px;
+      background:radial-gradient(circle, rgba(185,255,102,.22) 0 9%, transparent 10% 100%);
+      background-size:120px 120px;
+      opacity:.4;
+      animation:floatBg 18s linear infinite;
+    }
+    @keyframes floatBg{to{transform:translate3d(80px,80px,0)}}
+    .hero-content{position:relative;z-index:2;}
+    .hero-badge{
+      display:inline-flex;
+      gap:.5rem;
+      align-items:center;
+      padding:.55rem 1rem;
+      border:1px solid rgba(255,255,255,.25);
+      border-radius:999px;
+      background:rgba(255,255,255,.12);
+      backdrop-filter:blur(10px);
+    }
+    .hero-title{font-size:clamp(3rem,8vw,6.8rem);line-height:.9;font-weight:900;letter-spacing:-.08em;}
+    .floating-panel{
+      position:relative;
+      z-index:2;
+      background:rgba(255,255,255,.14);
+      border:1px solid rgba(255,255,255,.25);
+      border-radius:32px;
+      backdrop-filter:blur(18px);
+      box-shadow:0 35px 80px rgba(0,0,0,.25);
+      transform:rotate(-2deg);
+    }
+    .floating-panel .list-group-item{background:transparent;color:#fff;border-color:rgba(255,255,255,.16);}
+    .stat-card{
+      border-radius:28px;
+      background:#fff;
+      box-shadow:0 18px 50px rgba(6,45,34,.10);
+      transition:.35s ease;
+      border:1px solid rgba(15,157,88,.12);
+    }
+    .stat-card:hover{transform:translateY(-10px) scale(1.02);}
+
+    .section-title{font-weight:900;letter-spacing:-.04em;color:var(--itla-dark);}
+    .section-kicker{color:var(--itla-green);font-weight:800;text-transform:uppercase;letter-spacing:.12em;font-size:.8rem;}
+
+    .program-shell{
+      border-radius:36px;
+      background:linear-gradient(135deg,#fff, var(--itla-soft));
+      box-shadow:0 25px 70px rgba(6,45,34,.10);
+      border:1px solid rgba(15,157,88,.14);
+      overflow:hidden;
+    }
+    .program-nav .nav-link{
+      color:var(--itla-dark)!important;
+      border:0;
+      border-radius:18px;
+      font-weight:800;
+      padding:1rem;
+      background:#fff;
+      margin-bottom:.75rem;
+      box-shadow:0 10px 30px rgba(6,45,34,.06);
+    }
+    .program-nav .nav-link.active{
+      background:linear-gradient(135deg,var(--itla-green),var(--itla-green-2));
+      color:#fff!important;
+    }
+    .program-card{
+      min-height:430px;
+      border-radius:28px;
+      color:#fff;
+      padding:2rem;
+      background:
+        linear-gradient(145deg, rgba(6,45,34,.92), rgba(15,157,88,.78)),
+        url('https://images.unsplash.com/photo-1552664730-d307ca884978?q=80&w=1600&auto=format&fit=crop') center/cover;
+      display:flex;
+      flex-direction:column;
+      justify-content:end;
+      position:relative;
+      overflow:hidden;
+    }
+    .program-card::after{
+      content:"";
+      position:absolute;
+      width:260px;height:260px;
+      border-radius:50%;
+      right:-90px;top:-90px;
+      background:rgba(185,255,102,.22);
+    }
+    .program-card>*{position:relative;z-index:2;}
+
+    .tilt-card{
+      border:0;
+      border-radius:28px;
+      overflow:hidden;
+      background:#fff;
+      box-shadow:0 22px 50px rgba(6,45,34,.10);
+      transition:.35s ease;
+    }
+    .tilt-card:hover{transform:perspective(900px) rotateX(5deg) rotateY(-5deg) translateY(-8px);}
+    .icon-bubble{
+      width:60px;height:60px;
+      display:grid;place-items:center;
+      border-radius:20px;
+      background:linear-gradient(135deg,var(--itla-green),var(--itla-green-2));
+      color:#fff;
+      font-size:1.6rem;
+      box-shadow:0 15px 30px rgba(15,157,88,.28);
+    }
+
+    .process{
+      background:linear-gradient(135deg,var(--itla-dark),#0b5d43);
+      color:white;
+      border-radius:40px;
+      position:relative;
+      overflow:hidden;
+    }
+    .process::before{
+      content:"";position:absolute;inset:0;
+      background:radial-gradient(circle at 80% 20%, rgba(185,255,102,.28), transparent 30%);
+    }
+    .process .accordion-button{font-weight:800;border-radius:18px!important;}
+    .process .accordion-button:not(.collapsed){background:var(--itla-accent);color:var(--itla-dark);}
+    .process .accordion-item{border:0;border-radius:18px!important;overflow:hidden;margin-bottom:1rem;}
+
+    .cta{
+      border-radius:40px;
+      background:
+        linear-gradient(135deg, rgba(15,157,88,.92), rgba(6,45,34,.96)),
+        url('https://images.unsplash.com/photo-1523240795612-9a054b0db644?q=80&w=1800&auto=format&fit=crop') center/cover;
+      color:#fff;
+      overflow:hidden;
+    }
+    footer{background:var(--itla-dark);color:rgba(255,255,255,.82);}
+
+    .reveal{opacity:0;transform:translateY(35px);transition:.75s ease;}
+    .reveal.show{opacity:1;transform:none;}
+  </style>
+</head>
+<body>
+
+
+<style id="itla-global-nav-style">
+.itla-global-launcher{position:fixed;left:1rem;bottom:1rem;z-index:2050;display:flex;gap:.5rem;align-items:center}
+.itla-global-launcher .btn{box-shadow:0 14px 34px rgba(0,0,0,.25);border-radius:999px}
+.itla-global-panel a{text-decoration:none}
+.itla-global-mini{position:fixed;left:1rem;bottom:4.7rem;z-index:2049;max-width:320px}
+@media(max-width:576px){.itla-global-mini{display:none}.itla-global-launcher{left:.75rem;bottom:.75rem}}
+</style>
+<div class="itla-global-launcher">
+  <button class="btn btn-success px-3" type="button" data-bs-toggle="offcanvas" data-bs-target="#itlaGlobalMenu" aria-controls="itlaGlobalMenu">
+    <i class="bi bi-grid-3x3-gap-fill me-1"></i> Páginas
+  </button>
+  <a class="btn btn-warning px-3" href="index.html"><i class="bi bi-house-fill me-1"></i> Inicio</a>
+</div>
+<div class="offcanvas offcanvas-start itla-global-panel" tabindex="-1" id="itlaGlobalMenu" aria-labelledby="itlaGlobalMenuLabel">
+  <div class="offcanvas-header text-bg-success">
+    <h5 class="offcanvas-title" id="itlaGlobalMenuLabel">Navegación del proyecto</h5>
+    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" aria-label="Cerrar"></button>
+  </div>
+  <div class="offcanvas-body">
+    <div class="list-group list-group-flush rounded-4 overflow-hidden shadow-sm">
+      <a class="list-group-item list-group-item-action d-flex justify-content-between align-items-center" href="index.html"><span>Inicio</span><i class="bi bi-arrow-right"></i></a>
+<a class="list-group-item list-group-item-action d-flex justify-content-between align-items-center" href="quienes-somos.html"><span>Quiénes somos</span><i class="bi bi-arrow-right"></i></a>
+<a class="list-group-item list-group-item-action d-flex justify-content-between align-items-center" href="historia.html"><span>Historia</span><i class="bi bi-arrow-right"></i></a>
+<a class="list-group-item list-group-item-action d-flex justify-content-between align-items-center" href="oferta-academica.html"><span>Oferta Académica</span><i class="bi bi-arrow-right"></i></a>
+<a class="list-group-item list-group-item-action d-flex justify-content-between align-items-center" href="cafe-digital.html"><span>Café Digital</span><i class="bi bi-arrow-right"></i></a>
+<a class="list-group-item list-group-item-action d-flex justify-content-between align-items-center" href="contactos.html"><span>Contactos</span><i class="bi bi-arrow-right"></i></a>
+<a class="list-group-item list-group-item-action d-flex justify-content-between align-items-center" href="transparencia.html"><span>Transparencia</span><i class="bi bi-arrow-right"></i></a>
+<a class="list-group-item list-group-item-action d-flex justify-content-between align-items-center" href="gestion-docente.html"><span>Gestión Docente</span><i class="bi bi-arrow-right"></i></a>
+<a class="list-group-item list-group-item-action d-flex justify-content-between align-items-center" href="rectoria.html"><span>Rectoría</span><i class="bi bi-arrow-right"></i></a>
+<a class="list-group-item list-group-item-action d-flex justify-content-between align-items-center" href="calidad-gestion.html"><span>Calidad</span><i class="bi bi-arrow-right"></i></a>
+    </div>
+    <div class="alert alert-success mt-3 mb-0"><i class="bi bi-check-circle-fill me-2"></i>Estas páginas están interconectadas de forma local.</div>
+  </div>
+</div>
+
+
+<nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+  <div class="container">
+    <a class="navbar-brand fw-bold d-flex align-items-center gap-2" href="#">
+      <img src="https://itla.edu.do/wp-content/uploads/2025/02/logo-itla-blanco.png" alt="ITLA">
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="offcanvas" data-bs-target="#menuOffcanvas" aria-label="Abrir menú">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse">
+      <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-3">
+        <li class="nav-item"><a class="nav-link" href="#programas">Programas</a></li>
+        <li class="nav-item"><a class="nav-link" href="#metodo">Metodología</a></li>
+        <li class="nav-item"><a class="nav-link" href="#admision">Admisión</a></li>
+        <li class="nav-item"><button class="btn btn-green rounded-pill px-4" data-bs-toggle="modal" data-bs-target="#infoModal">Solicitar información</button></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<div class="offcanvas offcanvas-end text-bg-dark" tabindex="-1" id="menuOffcanvas">
+  <div class="offcanvas-header">
+    <h5 class="offcanvas-title">Menú ITLA</h5>
+    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas"></button>
+  </div>
+  <div class="offcanvas-body">
+    <a class="btn btn-outline-light w-100 mb-3" href="#programas">Ver programas</a>
+    <a class="btn btn-outline-light w-100 mb-3" href="#metodo">Metodología</a>
+    <a class="btn btn-green w-100" data-bs-toggle="modal" data-bs-target="#infoModal">Solicitar información</a>
+  </div>
+</div>
+
+<header class="hero">
+  <div class="container hero-content py-5">
+    <div class="row align-items-center g-5">
+      <div class="col-lg-7 animate__animated animate__fadeInLeft">
+        <span class="hero-badge mb-4"><i class="bi bi-mortarboard-fill"></i> Oferta Académica ITLA</span>
+        <h1 class="hero-title mb-4">Técnico Superior</h1>
+        <p class="lead fs-3 mb-4">Una experiencia académica moderna para formar talento tecnológico con enfoque práctico, innovación y conexión con la industria.</p>
+        <div class="d-flex flex-wrap gap-3">
+          <a href="#programas" class="btn btn-green btn-lg rounded-pill px-5">Explorar carreras</a>
+          <button class="btn btn-glass btn-lg rounded-pill px-5" data-bs-toggle="modal" data-bs-target="#videoModal"><i class="bi bi-play-circle me-2"></i>Ver experiencia</button>
+        </div>
+      </div>
+      <div class="col-lg-5 animate__animated animate__fadeInRight">
+        <div class="floating-panel p-4">
+          <h3 class="fw-bold mb-3">Ruta tecnológica</h3>
+          <div class="list-group list-group-flush">
+            <div class="list-group-item d-flex justify-content-between"><span>Modalidad</span><strong>Práctica</strong></div>
+            <div class="list-group-item d-flex justify-content-between"><span>Enfoque</span><strong>Industria</strong></div>
+            <div class="list-group-item d-flex justify-content-between"><span>Áreas</span><strong>Software, Redes, IA</strong></div>
+            <div class="list-group-item d-flex justify-content-between"><span>Perfil</span><strong>Técnico Profesional</strong></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section class="py-5">
+  <div class="container py-4">
+    <div class="row g-4 text-center">
+      <div class="col-md-4 reveal"><div class="stat-card p-4"><h2 class="fw-black display-5 text-success">15+</h2><p class="mb-0 fw-semibold">programas técnicos superiores orientados a demanda tecnológica</p></div></div>
+      <div class="col-md-4 reveal"><div class="stat-card p-4"><h2 class="fw-black display-5 text-success">100%</h2><p class="mb-0 fw-semibold">enfoque práctico con laboratorios, proyectos y competencias aplicadas</p></div></div>
+      <div class="col-md-4 reveal"><div class="stat-card p-4"><h2 class="fw-black display-5 text-success">360°</h2><p class="mb-0 fw-semibold">formación integral para empleabilidad, innovación y emprendimiento</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="programas" class="py-5">
+  <div class="container">
+    <div class="text-center mb-5 reveal">
+      <p class="section-kicker">Oferta rediseñada</p>
+      <h2 class="section-title display-4">Elige tu área tecnológica</h2>
+      <p class="lead mx-auto" style="max-width:760px">La estructura cambia a una experiencia tipo dashboard: navegación lateral, contenido dinámico y tarjetas interactivas para consultar cada área con mayor claridad.</p>
+    </div>
+
+    <div class="program-shell p-4 p-lg-5 reveal">
+      <div class="row g-4 align-items-stretch">
+        <div class="col-lg-4">
+          <div class="nav flex-column nav-pills program-nav" id="programTabs" role="tablist">
+            <button class="nav-link active" data-bs-toggle="pill" data-bs-target="#software" type="button"><i class="bi bi-code-slash me-2"></i>Desarrollo de Software</button>
+            <button class="nav-link" data-bs-toggle="pill" data-bs-target="#redes" type="button"><i class="bi bi-shield-lock me-2"></i>Redes y Ciberseguridad</button>
+            <button class="nav-link" data-bs-toggle="pill" data-bs-target="#multimedia" type="button"><i class="bi bi-palette me-2"></i>Multimedia</button>
+            <button class="nav-link" data-bs-toggle="pill" data-bs-target="#mecatronica" type="button"><i class="bi bi-cpu me-2"></i>Mecatrónica</button>
+            <button class="nav-link" data-bs-toggle="pill" data-bs-target="#datos" type="button"><i class="bi bi-graph-up-arrow me-2"></i>Datos e IA</button>
+          </div>
+        </div>
+        <div class="col-lg-8">
+          <div class="tab-content h-100">
+            <div class="tab-pane fade show active h-100" id="software"><div class="program-card"><span class="badge text-bg-light text-success align-self-start mb-3">Área Digital</span><h3 class="display-6 fw-bold">Desarrollo de Software</h3><p class="lead">Formación para crear aplicaciones, sistemas web, soluciones empresariales y productos digitales.</p><button class="btn btn-light rounded-pill align-self-start" data-bs-toggle="modal" data-bs-target="#infoModal">Solicitar detalles</button></div></div>
+            <div class="tab-pane fade h-100" id="redes"><div class="program-card"><span class="badge text-bg-light text-success align-self-start mb-3">Infraestructura</span><h3 class="display-6 fw-bold">Redes y Ciberseguridad</h3><p class="lead">Preparación para proteger, administrar y monitorear infraestructuras tecnológicas modernas.</p><button class="btn btn-light rounded-pill align-self-start" data-bs-toggle="modal" data-bs-target="#infoModal">Solicitar detalles</button></div></div>
+            <div class="tab-pane fade h-100" id="multimedia"><div class="program-card"><span class="badge text-bg-light text-success align-self-start mb-3">Creatividad</span><h3 class="display-6 fw-bold">Multimedia</h3><p class="lead">Diseño, producción visual, experiencias digitales y comunicación interactiva orientada al mercado.</p><button class="btn btn-light rounded-pill align-self-start" data-bs-toggle="modal" data-bs-target="#infoModal">Solicitar detalles</button></div></div>
+            <div class="tab-pane fade h-100" id="mecatronica"><div class="program-card"><span class="badge text-bg-light text-success align-self-start mb-3">Automatización</span><h3 class="display-6 fw-bold">Mecatrónica</h3><p class="lead">Integración de electrónica, mecánica, control y automatización para entornos industriales.</p><button class="btn btn-light rounded-pill align-self-start" data-bs-toggle="modal" data-bs-target="#infoModal">Solicitar detalles</button></div></div>
+            <div class="tab-pane fade h-100" id="datos"><div class="program-card"><span class="badge text-bg-light text-success align-self-start mb-3">Futuro</span><h3 class="display-6 fw-bold">Datos e Inteligencia Artificial</h3><p class="lead">Competencias para analizar información, automatizar procesos y construir soluciones inteligentes.</p><button class="btn btn-light rounded-pill align-self-start" data-bs-toggle="modal" data-bs-target="#infoModal">Solicitar detalles</button></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="py-5">
+  <div class="container py-4">
+    <div class="row g-4">
+      <div class="col-md-4 reveal"><div class="tilt-card p-4 h-100"><div class="icon-bubble mb-4"><i class="bi bi-laptop"></i></div><h4 class="fw-bold">Laboratorios reales</h4><p>Ambientes de práctica diseñados para aprender haciendo y desarrollar evidencias técnicas.</p></div></div>
+      <div class="col-md-4 reveal"><div class="tilt-card p-4 h-100"><div class="icon-bubble mb-4"><i class="bi bi-people"></i></div><h4 class="fw-bold">Mentoría docente</h4><p>Acompañamiento académico con enfoque por competencias, proyectos y solución de problemas.</p></div></div>
+      <div class="col-md-4 reveal"><div class="tilt-card p-4 h-100"><div class="icon-bubble mb-4"><i class="bi bi-briefcase"></i></div><h4 class="fw-bold">Salida profesional</h4><p>Perfil orientado a empleabilidad, innovación, emprendimiento y continuidad académica.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="metodo" class="py-5">
+  <div class="container">
+    <div class="process p-4 p-lg-5 reveal">
+      <div class="row g-5 align-items-center position-relative">
+        <div class="col-lg-5">
+          <p class="section-kicker text-light">Efecto Bootstrap destacado</p>
+          <h2 class="display-5 fw-bold">Accordion interactivo de metodología</h2>
+          <p class="lead">En esta página se destaca el uso de Tabs/Pills, Offcanvas, Modal y Accordion para crear una estructura más dinámica y moderna.</p>
+        </div>
+        <div class="col-lg-7">
+          <div class="accordion" id="methodAccordion">
+            <div class="accordion-item"><h2 class="accordion-header"><button class="accordion-button" data-bs-toggle="collapse" data-bs-target="#m1">1. Explora tu área</button></h2><div id="m1" class="accordion-collapse collapse show" data-bs-parent="#methodAccordion"><div class="accordion-body">El usuario inicia navegando por áreas tecnológicas mediante pestañas laterales, sin recargar la página.</div></div></div>
+            <div class="accordion-item"><h2 class="accordion-header"><button class="accordion-button collapsed" data-bs-toggle="collapse" data-bs-target="#m2">2. Revisa el perfil</button></h2><div id="m2" class="accordion-collapse collapse" data-bs-parent="#methodAccordion"><div class="accordion-body">Cada área resume su enfoque, salida profesional y tipo de competencias que desarrolla.</div></div></div>
+            <div class="accordion-item"><h2 class="accordion-header"><button class="accordion-button collapsed" data-bs-toggle="collapse" data-bs-target="#m3">3. Solicita información</button></h2><div id="m3" class="accordion-collapse collapse" data-bs-parent="#methodAccordion"><div class="accordion-body">El formulario modal simula un proceso moderno de contacto sin abandonar la página principal.</div></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="admision" class="py-5">
+  <div class="container">
+    <div class="cta p-5 reveal">
+      <div class="row align-items-center g-4">
+        <div class="col-lg-8">
+          <h2 class="display-5 fw-bold">Prepárate para construir tu futuro tecnológico</h2>
+          <p class="lead mb-0">Una página más visual, directa e interactiva para que el estudiante encuentre rápido la información de la oferta académica.</p>
+        </div>
+        <div class="col-lg-4 text-lg-end">
+          <button class="btn btn-light btn-lg rounded-pill px-5" data-bs-toggle="modal" data-bs-target="#infoModal">Aplicar ahora</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="modal fade" id="infoModal" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content border-0 rounded-4 overflow-hidden">
+      <div class="modal-header text-white" style="background:linear-gradient(135deg,var(--itla-dark),var(--itla-green));">
+        <h5 class="modal-title fw-bold">Solicitar información</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body p-4">
+        <div class="form-floating mb-3"><input class="form-control" id="nombre" placeholder="Nombre"><label for="nombre">Nombre completo</label></div>
+        <div class="form-floating mb-3"><input class="form-control" id="correo" placeholder="Correo"><label for="correo">Correo electrónico</label></div>
+        <div class="form-floating mb-3"><select class="form-select" id="area"><option>Desarrollo de Software</option><option>Redes y Ciberseguridad</option><option>Multimedia</option><option>Mecatrónica</option><option>Datos e IA</option></select><label for="area">Área de interés</label></div>
+        <button class="btn btn-green w-100 rounded-pill py-2">Enviar solicitud</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal fade" id="videoModal" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered modal-lg">
+    <div class="modal-content border-0 rounded-4 overflow-hidden">
+      <div class="ratio ratio-16x9 bg-dark d-flex align-items-center justify-content-center text-white">
+        <div class="text-center"><i class="bi bi-play-circle display-1"></i><h3 class="mt-3">Video institucional / experiencia académica</h3></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer class="py-5 mt-5">
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-md-6"><img src="https://itla.edu.do/wp-content/uploads/2025/02/logo-itla-blanco.png" alt="ITLA" style="height:42px"><p class="mt-3 mb-0">Instituto Tecnológico de Las Américas. Formación técnica y tecnológica con enfoque práctico.</p></div>
+      <div class="col-md-3"><h6 class="text-white fw-bold">Oferta</h6><p class="mb-1">Técnico Superior</p><p class="mb-1">Educación Continua</p></div>
+      <div class="col-md-3"><h6 class="text-white fw-bold">Contacto</h6><p class="mb-1">Admisiones</p><p class="mb-1">Información académica</p></div>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => { if(entry.isIntersecting){ entry.target.classList.add('show'); } });
+  }, {threshold:.18});
+  reveals.forEach(el => observer.observe(el));
+</script>
+</body>
+</html>

@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="es-DO">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Café Digital ITLA - Rediseño Bootstrap</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" />
+  <style>
+    :root{
+      --verde:#0f9d58;
+      --verde-2:#16c172;
+      --verde-oscuro:#073b2a;
+      --menta:#e9fff4;
+      --dorado:#ffcc66;
+      --gris:#f5f8f6;
+    }
+    html{scroll-behavior:smooth;}
+    body{font-family: 'Segoe UI', system-ui, sans-serif; background:var(--gris); color:#14251f; overflow-x:hidden;}
+    .navbar{background:rgba(7,59,42,.92); backdrop-filter: blur(14px);}
+    .navbar .nav-link{color:#eafff3!important; font-weight:500; position:relative;}
+    .navbar .nav-link::after{content:""; position:absolute; left:.5rem; right:.5rem; bottom:.25rem; height:2px; background:var(--verde-2); transform:scaleX(0); transition:.3s;}
+    .navbar .nav-link:hover::after{transform:scaleX(1);}
+    .brand-logo{height:42px;}
+    .hero-cafe{min-height:100vh; background: radial-gradient(circle at 15% 20%, rgba(22,193,114,.45), transparent 28%), linear-gradient(135deg, #052d22 0%, #0f9d58 52%, #073b2a 100%); position:relative; color:white; overflow:hidden;}
+    .hero-cafe::before{content:""; position:absolute; width:620px; height:620px; border-radius:50%; background:rgba(255,255,255,.09); right:-220px; top:-120px; animation:float 7s ease-in-out infinite alternate;}
+    .hero-cafe::after{content:""; position:absolute; width:360px; height:360px; border-radius:50%; background:rgba(255,204,102,.14); left:-120px; bottom:-80px; animation:float 9s ease-in-out infinite alternate-reverse;}
+    @keyframes float{from{transform:translateY(0) scale(1)} to{transform:translateY(35px) scale(1.06)}}
+    .glass-card{background:rgba(255,255,255,.13); border:1px solid rgba(255,255,255,.25); backdrop-filter:blur(16px); box-shadow:0 25px 60px rgba(0,0,0,.25); border-radius:32px;}
+    .hero-img{border-radius:32px; box-shadow:0 30px 80px rgba(0,0,0,.35); transform:rotate(2deg); transition:.5s;}
+    .hero-img:hover{transform:rotate(0) scale(1.02);}
+    .badge-soft{background:rgba(255,255,255,.16); color:white; border:1px solid rgba(255,255,255,.25);}
+    .btn-green{background:linear-gradient(135deg,var(--verde-2),var(--verde)); color:white; border:0; border-radius:999px; padding:.85rem 1.4rem; box-shadow:0 12px 25px rgba(15,157,88,.35); transition:.3s;}
+    .btn-green:hover{color:white; transform:translateY(-4px); box-shadow:0 16px 35px rgba(15,157,88,.45);}
+    .btn-outline-light.rounded-pill:hover{background:white; color:var(--verde-oscuro)!important;}
+    .section-title span{color:var(--verde);}
+    .floating-menu{position:sticky; top:78px; z-index:20; margin-top:-35px;}
+    .floating-menu .nav-pills{background:white; border-radius:999px; padding:.55rem; box-shadow:0 15px 40px rgba(7,59,42,.13);}
+    .floating-menu .nav-link{border-radius:999px; color:#204239; font-weight:600;}
+    .floating-menu .nav-link.active{background:linear-gradient(135deg,var(--verde),var(--verde-2));}
+    .impact-card{border:0; border-radius:26px; overflow:hidden; transition:.35s; box-shadow:0 18px 45px rgba(0,0,0,.08);}
+    .impact-card:hover{transform:translateY(-12px); box-shadow:0 25px 65px rgba(15,157,88,.18);}
+    .impact-icon{width:64px; height:64px; display:grid; place-items:center; border-radius:22px; background:var(--menta); color:var(--verde); font-size:2rem;}
+    .timeline{position:relative;}
+    .timeline::before{content:""; position:absolute; left:21px; top:10px; bottom:10px; width:4px; background:linear-gradient(var(--verde),var(--verde-2)); border-radius:99px;}
+    .timeline-item{position:relative; padding-left:64px; margin-bottom:1.8rem;}
+    .timeline-dot{position:absolute; left:0; top:0; width:46px; height:46px; border-radius:50%; background:white; color:var(--verde); display:grid; place-items:center; border:4px solid var(--verde-2); box-shadow:0 8px 25px rgba(15,157,88,.25);}
+    .accordion-button:not(.collapsed){background:var(--menta); color:var(--verde-oscuro); box-shadow:none;}
+    .accordion-button:focus{box-shadow:0 0 0 .25rem rgba(15,157,88,.2);}
+    .interactive-panel{background:linear-gradient(145deg,#fff,#f0fff7); border-radius:30px; box-shadow:0 20px 55px rgba(0,0,0,.08);}
+    .carousel-card{min-height:310px; border-radius:28px; background:white; box-shadow:0 20px 55px rgba(7,59,42,.12);}
+    .form-control,.form-select{border-radius:16px; padding:.85rem 1rem; border-color:#d8eee3;}
+    .form-control:focus,.form-select:focus{border-color:var(--verde-2); box-shadow:0 0 0 .25rem rgba(22,193,114,.18);}
+    .modal-content{border:0; border-radius:28px; overflow:hidden;}
+    footer{background:#06291f; color:#dff8ed;}
+    .reveal{opacity:0; transform:translateY(28px); transition:.7s ease;}
+    .reveal.show{opacity:1; transform:translateY(0);}
+    @media(max-width:991px){.hero-cafe{padding-top:90px}.floating-menu{position:static; margin-top:0}.floating-menu .nav-pills{border-radius:24px}.hero-img{transform:none}.display-3{font-size:2.4rem}}
+  </style>
+</head>
+<body>
+
+
+<style id="itla-global-nav-style">
+.itla-global-launcher{position:fixed;left:1rem;bottom:1rem;z-index:2050;display:flex;gap:.5rem;align-items:center}
+.itla-global-launcher .btn{box-shadow:0 14px 34px rgba(0,0,0,.25);border-radius:999px}
+.itla-global-panel a{text-decoration:none}
+.itla-global-mini{position:fixed;left:1rem;bottom:4.7rem;z-index:2049;max-width:320px}
+@media(max-width:576px){.itla-global-mini{display:none}.itla-global-launcher{left:.75rem;bottom:.75rem}}
+</style>
+<div class="itla-global-launcher">
+  <button class="btn btn-success px-3" type="button" data-bs-toggle="offcanvas" data-bs-target="#itlaGlobalMenu" aria-controls="itlaGlobalMenu">
+    <i class="bi bi-grid-3x3-gap-fill me-1"></i> Páginas
+  </button>
+  <a class="btn btn-warning px-3" href="index.html"><i class="bi bi-house-fill me-1"></i> Inicio</a>
+</div>
+<div class="offcanvas offcanvas-start itla-global-panel" tabindex="-1" id="itlaGlobalMenu" aria-labelledby="itlaGlobalMenuLabel">
+  <div class="offcanvas-header text-bg-success">
+    <h5 class="offcanvas-title" id="itlaGlobalMenuLabel">Navegación del proyecto</h5>
+    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" aria-label="Cerrar"></button>
+  </div>
+  <div class="offcanvas-body">
+    <div class="list-group list-group-flush rounded-4 overflow-hidden shadow-sm">
+      <a class="list-group-item list-group-item-action d-flex justify-content-between align-items-center" href="index.html"><span>Inicio</span><i class="bi bi-arrow-right"></i></a>
+<a class="list-group-item list-group-item-action d-flex justify-content-between align-items-center" href="quienes-somos.html"><span>Quiénes somos</span><i class="bi bi-arrow-right"></i></a>
+<a class="list-group-item list-group-item-action d-flex justify-content-between align-items-center" href="historia.html"><span>Historia</span><i class="bi bi-arrow-right"></i></a>
+<a class="list-group-item list-group-item-action d-flex justify-content-between align-items-center" href="oferta-academica.html"><span>Oferta Académica</span><i class="bi bi-arrow-right"></i></a>
+<a class="list-group-item list-group-item-action d-flex justify-content-between align-items-center" href="cafe-digital.html"><span>Café Digital</span><i class="bi bi-arrow-right"></i></a>
+<a class="list-group-item list-group-item-action d-flex justify-content-between align-items-center" href="contactos.html"><span>Contactos</span><i class="bi bi-arrow-right"></i></a>
+<a class="list-group-item list-group-item-action d-flex justify-content-between align-items-center" href="transparencia.html"><span>Transparencia</span><i class="bi bi-arrow-right"></i></a>
+<a class="list-group-item list-group-item-action d-flex justify-content-between align-items-center" href="gestion-docente.html"><span>Gestión Docente</span><i class="bi bi-arrow-right"></i></a>
+<a class="list-group-item list-group-item-action d-flex justify-content-between align-items-center" href="rectoria.html"><span>Rectoría</span><i class="bi bi-arrow-right"></i></a>
+<a class="list-group-item list-group-item-action d-flex justify-content-between align-items-center" href="calidad-gestion.html"><span>Calidad</span><i class="bi bi-arrow-right"></i></a>
+    </div>
+    <div class="alert alert-success mt-3 mb-0"><i class="bi bi-check-circle-fill me-2"></i>Estas páginas están interconectadas de forma local.</div>
+  </div>
+</div>
+
+
+<nav class="navbar navbar-expand-lg navbar-dark fixed-top shadow-sm">
+  <div class="container">
+    <a class="navbar-brand fw-bold d-flex align-items-center gap-2" href="#">
+      <img src="https://itla.edu.do/wp-content/uploads/2025/02/logo-itla-blanco.png" class="brand-logo" alt="ITLA">
+      <span>Café Digital</span>
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav"><span class="navbar-toggler-icon"></span></button>
+    <div class="collapse navbar-collapse" id="mainNav">
+      <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-2">
+        <li class="nav-item"><a class="nav-link" href="#inicio">Inicio</a></li>
+        <li class="nav-item"><a class="nav-link" href="#impacto">Impacto</a></li>
+        <li class="nav-item"><a class="nav-link" href="#proceso">Proceso</a></li>
+        <li class="nav-item"><a class="nav-link" href="#participar">Participar</a></li>
+        <li class="nav-item"><button class="btn btn-sm btn-green ms-lg-2" data-bs-toggle="modal" data-bs-target="#modalIdeas"><i class="bi bi-lightbulb me-1"></i> Enviar idea</button></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<header id="inicio" class="hero-cafe d-flex align-items-center">
+  <div class="container position-relative" style="z-index:2;">
+    <div class="row align-items-center g-5">
+      <div class="col-lg-6 animate__animated animate__fadeInLeft">
+        <span class="badge badge-soft rounded-pill px-3 py-2 mb-3"><i class="bi bi-cup-hot me-2"></i>Octubre 2024 - Junio 2025</span>
+        <h1 class="display-3 fw-bold lh-1 mb-4">Café Digital ITLA</h1>
+        <p class="lead mb-4">Una iniciativa de mejora institucional que transforma la conversación entre la comunidad académica y la rectoría en acciones reales para elevar la calidad de los servicios.</p>
+        <div class="d-flex flex-wrap gap-3">
+          <a href="#impacto" class="btn btn-green"><i class="bi bi-arrow-down-circle me-2"></i>Ver rediseño</a>
+          <button class="btn btn-outline-light rounded-pill px-4" data-bs-toggle="offcanvas" data-bs-target="#offcanvasResumen"><i class="bi bi-info-circle me-2"></i>Resumen rápido</button>
+        </div>
+      </div>
+      <div class="col-lg-6 animate__animated animate__fadeInRight">
+        <div class="glass-card p-3 p-md-4">
+          <img src="https://itla.edu.do/wp-content/uploads/2025/09/cafe-digital-1.png" class="img-fluid hero-img" alt="Café Digital ITLA">
+          <div class="row g-3 mt-3 text-center">
+            <div class="col-4"><h3 class="fw-bold mb-0">15</h3><small>encuentros</small></div>
+            <div class="col-4"><h3 class="fw-bold mb-0">4</h3><small>sectores</small></div>
+            <div class="col-4"><h3 class="fw-bold mb-0">1</h3><small>comunidad</small></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="container floating-menu">
+  <ul class="nav nav-pills justify-content-center flex-column flex-md-row" id="cafeTabs" role="tablist">
+    <li class="nav-item"><button class="nav-link active" data-bs-toggle="pill" data-bs-target="#tabVision" type="button"><i class="bi bi-eye me-1"></i> Visión</button></li>
+    <li class="nav-item"><button class="nav-link" data-bs-toggle="pill" data-bs-target="#tabComunidad" type="button"><i class="bi bi-people me-1"></i> Comunidad</button></li>
+    <li class="nav-item"><button class="nav-link" data-bs-toggle="pill" data-bs-target="#tabMejora" type="button"><i class="bi bi-graph-up-arrow me-1"></i> Mejora</button></li>
+  </ul>
+</div>
+
+<main>
+  <section id="impacto" class="py-5 mt-4">
+    <div class="container">
+      <div class="text-center section-title mb-5 reveal">
+        <span class="fw-bold text-uppercase">Cambio drástico de estructura</span>
+        <h2 class="display-5 fw-bold">De una página informativa a una experiencia interactiva</h2>
+        <p class="text-muted mx-auto" style="max-width:760px;">Se reorganizó el contenido en bloques visuales, pestañas, offcanvas, carrusel de ideas y formulario modal para mantener la esencia institucional con una presentación más moderna.</p>
+      </div>
+
+      <div class="tab-content mb-5 reveal">
+        <div class="tab-pane fade show active" id="tabVision">
+          <div class="interactive-panel p-4 p-lg-5">
+            <div class="row align-items-center g-4">
+              <div class="col-lg-6"><h3 class="fw-bold">Escuchar para transformar</h3><p>El Café Digital ITLA nace como continuidad de “Un Café con el Rector”, iniciativa orientada a conocer percepciones, necesidades y propuestas de mejora dentro del instituto.</p></div>
+              <div class="col-lg-6"><div class="alert alert-success border-0 rounded-4 mb-0"><i class="bi bi-check2-circle fs-3 me-2"></i> Diálogo directo convertido en oportunidades de mejora institucional.</div></div>
+            </div>
+          </div>
+        </div>
+        <div class="tab-pane fade" id="tabComunidad">
+          <div class="interactive-panel p-4 p-lg-5"><h3 class="fw-bold">Participación ampliada</h3><p>La nueva fase incluye estudiantes, docentes, personal administrativo y colaboradores, fortaleciendo la participación de toda la comunidad ITLA.</p></div>
+        </div>
+        <div class="tab-pane fade" id="tabMejora">
+          <div class="interactive-panel p-4 p-lg-5"><h3 class="fw-bold">Ideas con impacto</h3><p>El enfoque principal es recoger ideas, proyectos e iniciativas que aporten a la transformación institucional y eleven la calidad de los servicios.</p></div>
+        </div>
+      </div>
+
+      <div class="row g-4">
+        <div class="col-md-4 reveal"><div class="card impact-card h-100 p-4"><div class="impact-icon mb-3"><i class="bi bi-chat-dots"></i></div><h4 class="fw-bold">Diálogo abierto</h4><p class="text-muted">Espacio para expresar percepciones, necesidades y propuestas de mejora.</p></div></div>
+        <div class="col-md-4 reveal"><div class="card impact-card h-100 p-4"><div class="impact-icon mb-3"><i class="bi bi-kanban"></i></div><h4 class="fw-bold">Gestión de ideas</h4><p class="text-muted">Recopilación de proyectos e iniciativas para fortalecer la institución.</p></div></div>
+        <div class="col-md-4 reveal"><div class="card impact-card h-100 p-4"><div class="impact-icon mb-3"><i class="bi bi-award"></i></div><h4 class="fw-bold">Calidad institucional</h4><p class="text-muted">Acciones orientadas a mejorar la excelencia académica y los servicios.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="proceso" class="py-5 bg-white">
+    <div class="container">
+      <div class="row g-5 align-items-start">
+        <div class="col-lg-5 reveal">
+          <span class="text-success fw-bold text-uppercase">Proceso visual</span>
+          <h2 class="fw-bold display-6 mb-4">Ruta de participación</h2>
+          <div class="timeline">
+            <div class="timeline-item"><div class="timeline-dot"><i class="bi bi-cup-hot"></i></div><h5 class="fw-bold">Encuentro</h5><p>La comunidad comparte experiencias, inquietudes y oportunidades de mejora.</p></div>
+            <div class="timeline-item"><div class="timeline-dot"><i class="bi bi-journal-text"></i></div><h5 class="fw-bold">Registro</h5><p>Las ideas se organizan y clasifican según su impacto institucional.</p></div>
+            <div class="timeline-item"><div class="timeline-dot"><i class="bi bi-rocket-takeoff"></i></div><h5 class="fw-bold">Acción</h5><p>Las propuestas se convierten en iniciativas de mejora medibles.</p></div>
+          </div>
+        </div>
+        <div class="col-lg-7 reveal">
+          <div class="accordion" id="accordionCafe">
+            <div class="accordion-item border-0 shadow-sm rounded-4 mb-3 overflow-hidden"><h2 class="accordion-header"><button class="accordion-button fw-bold" type="button" data-bs-toggle="collapse" data-bs-target="#a1">¿Cuál fue el resultado inicial?</button></h2><div id="a1" class="accordion-collapse collapse show" data-bs-parent="#accordionCafe"><div class="accordion-body">Se realizaron 15 encuentros con estudiantes de diferentes carreras, permitiendo reconocer fortalezas, debilidades y acciones para mejorar la excelencia académica.</div></div></div>
+            <div class="accordion-item border-0 shadow-sm rounded-4 mb-3 overflow-hidden"><h2 class="accordion-header"><button class="accordion-button collapsed fw-bold" type="button" data-bs-toggle="collapse" data-bs-target="#a2">¿Qué cambia con Café Digital?</button></h2><div id="a2" class="accordion-collapse collapse" data-bs-parent="#accordionCafe"><div class="accordion-body">La participación se amplía a estudiantes, docentes, personal administrativo y colaboradores para construir una visión más completa de la institución.</div></div></div>
+            <div class="accordion-item border-0 shadow-sm rounded-4 overflow-hidden"><h2 class="accordion-header"><button class="accordion-button collapsed fw-bold" type="button" data-bs-toggle="collapse" data-bs-target="#a3">¿Cuál es el enfoque del rediseño?</button></h2><div id="a3" class="accordion-collapse collapse" data-bs-parent="#accordionCafe"><div class="accordion-body">Se reemplaza la lectura lineal por secciones interactivas con Bootstrap: tabs, accordion, offcanvas, modal y carousel, manteniendo la identidad verde y tecnológica de las páginas anteriores.</div></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-5" style="background:linear-gradient(135deg,#eafff3,#ffffff);">
+    <div class="container reveal">
+      <div class="row align-items-center g-4">
+        <div class="col-lg-5"><h2 class="fw-bold display-6">Ideas destacadas</h2><p class="text-muted">Efecto destacado en esta página: carrusel de tarjetas con indicadores y controles Bootstrap.</p></div>
+        <div class="col-lg-7">
+          <div id="ideasCarousel" class="carousel slide" data-bs-ride="carousel">
+            <div class="carousel-indicators position-static mb-3"><button type="button" data-bs-target="#ideasCarousel" data-bs-slide-to="0" class="active"></button><button type="button" data-bs-target="#ideasCarousel" data-bs-slide-to="1"></button><button type="button" data-bs-target="#ideasCarousel" data-bs-slide-to="2"></button></div>
+            <div class="carousel-inner">
+              <div class="carousel-item active"><div class="carousel-card p-5"><i class="bi bi-lightbulb text-success fs-1"></i><h3 class="fw-bold mt-3">Proyectos institucionales</h3><p>Canalizar propuestas que contribuyan al desarrollo de procesos académicos, administrativos y tecnológicos.</p></div></div>
+              <div class="carousel-item"><div class="carousel-card p-5"><i class="bi bi-pc-display-horizontal text-success fs-1"></i><h3 class="fw-bold mt-3">Plataforma virtual</h3><p>Centralizar la participación digital para facilitar el envío, clasificación y seguimiento de ideas.</p></div></div>
+              <div class="carousel-item"><div class="carousel-card p-5"><i class="bi bi-stars text-success fs-1"></i><h3 class="fw-bold mt-3">Mejora continua</h3><p>Fortalecer la calidad institucional mediante decisiones basadas en las voces de la comunidad.</p></div></div>
+            </div>
+            <button class="carousel-control-prev" type="button" data-bs-target="#ideasCarousel" data-bs-slide="prev"><span class="carousel-control-prev-icon bg-success rounded-circle p-3"></span></button>
+            <button class="carousel-control-next" type="button" data-bs-target="#ideasCarousel" data-bs-slide="next"><span class="carousel-control-next-icon bg-success rounded-circle p-3"></span></button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="participar" class="py-5 bg-white">
+    <div class="container reveal">
+      <div class="row justify-content-center">
+        <div class="col-lg-10">
+          <div class="p-4 p-lg-5 rounded-5" style="background:linear-gradient(135deg,#073b2a,#0f9d58); color:white;">
+            <div class="row align-items-center g-4">
+              <div class="col-lg-8"><h2 class="fw-bold">Participa en la mejora institucional</h2><p class="mb-lg-0">Comparte una idea, proyecto o iniciativa que pueda aportar al crecimiento de la comunidad ITLA.</p></div>
+              <div class="col-lg-4 text-lg-end"><button class="btn btn-light rounded-pill px-4 py-3 fw-bold" data-bs-toggle="modal" data-bs-target="#modalIdeas"><i class="bi bi-send me-2"></i> Enviar propuesta</button></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div class="offcanvas offcanvas-end" tabindex="-1" id="offcanvasResumen">
+  <div class="offcanvas-header text-white" style="background:var(--verde-oscuro);"><h5 class="offcanvas-title fw-bold">Resumen Café Digital</h5><button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas"></button></div>
+  <div class="offcanvas-body">
+    <p><strong>Café Digital ITLA</strong> amplía la iniciativa “Un Café con el Rector” para integrar a toda la comunidad institucional.</p>
+    <ul class="list-group list-group-flush">
+      <li class="list-group-item"><i class="bi bi-check-circle text-success me-2"></i> Recoger ideas y proyectos.</li>
+      <li class="list-group-item"><i class="bi bi-check-circle text-success me-2"></i> Fortalecer la calidad institucional.</li>
+      <li class="list-group-item"><i class="bi bi-check-circle text-success me-2"></i> Promover participación digital.</li>
+    </ul>
+  </div>
+</div>
+
+<div class="modal fade" id="modalIdeas" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered modal-lg">
+    <div class="modal-content">
+      <div class="modal-header text-white" style="background:linear-gradient(135deg,var(--verde-oscuro),var(--verde));"><h5 class="modal-title fw-bold">Enviar idea al Café Digital</h5><button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button></div>
+      <div class="modal-body p-4">
+        <form class="row g-3">
+          <div class="col-md-6"><label class="form-label">Nombre</label><input type="text" class="form-control" placeholder="Tu nombre"></div>
+          <div class="col-md-6"><label class="form-label">Sector</label><select class="form-select"><option>Estudiante</option><option>Docente</option><option>Administrativo</option><option>Colaborador</option></select></div>
+          <div class="col-12"><label class="form-label">Propuesta</label><textarea class="form-control" rows="4" placeholder="Describe tu idea o iniciativa"></textarea></div>
+          <div class="col-12 text-end"><button type="button" class="btn btn-green" data-bs-dismiss="modal">Guardar propuesta</button></div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer class="py-4 text-center">
+  <div class="container"><p class="mb-0">© 2026 ITLA · Rediseño Café Digital con Bootstrap</p></div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => { if(entry.isIntersecting) entry.target.classList.add('show'); });
+  }, {threshold:.12});
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>

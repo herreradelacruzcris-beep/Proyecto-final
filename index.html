@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>ITLA Rediseño</title>
+
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+
+<style>
+
+
+:root{
+    --primary: #0f9d58;
+    --secondary: #1ec773;
+    --dark: #0b3d2e;
+}
+
+
+.navbar{
+    background: linear-gradient(90deg, var(--dark), var(--primary));
+}
+
+
+.hero{
+    height: 100vh;
+    overflow: hidden;
+}
+
+
+.carousel-vertical .carousel-inner{
+    height: 100vh;
+}
+
+.carousel-vertical .carousel-item{
+    transition: transform 0.6s ease-in-out;
+}
+
+.carousel-vertical .carousel-item-next,
+.carousel-vertical .active.carousel-item-end{
+    transform: translateY(100%);
+}
+
+.carousel-vertical .carousel-item-prev,
+.carousel-vertical .active.carousel-item-start{
+    transform: translateY(-100%);
+}
+
+
+.slide{
+    height: 100vh;
+    background-size: cover;
+    background-position: center;
+    position: relative;
+}
+
+.slide::before{
+    content:"";
+    position:absolute;
+    width:100%;
+    height:100%;
+    background: rgba(0,0,0,0.55);
+}
+
+.slide-content{
+    position: relative;
+    z-index: 2;
+}
+
+
+.btn-custom{
+    background: var(--secondary);
+    border:none;
+    transition: 0.3s;
+}
+
+.btn-custom:hover{
+    background: #17a866;
+    transform: scale(1.05);
+}
+
+
+.card{
+    border:none;
+    border-radius:15px;
+    transition:0.3s;
+}
+
+.card:hover{
+    transform: translateY(-10px);
+    box-shadow:0 15px 30px rgba(0,0,0,0.2);
+}
+
+
+footer{
+    background: var(--dark);
+    color:white;
+}
+
+</style>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+</head>
+
+<body>
+
+
+<style id="itla-global-nav-style">
+.itla-global-launcher{position:fixed;left:1rem;bottom:1rem;z-index:2050;display:flex;gap:.5rem;align-items:center}
+.itla-global-launcher .btn{box-shadow:0 14px 34px rgba(0,0,0,.25);border-radius:999px}
+.itla-global-panel a{text-decoration:none}
+.itla-global-mini{position:fixed;left:1rem;bottom:4.7rem;z-index:2049;max-width:320px}
+@media(max-width:576px){.itla-global-mini{display:none}.itla-global-launcher{left:.75rem;bottom:.75rem}}
+</style>
+<div class="itla-global-launcher">
+  <button class="btn btn-success px-3" type="button" data-bs-toggle="offcanvas" data-bs-target="#itlaGlobalMenu" aria-controls="itlaGlobalMenu">
+    <i class="bi bi-grid-3x3-gap-fill me-1"></i> Páginas
+  </button>
+  <a class="btn btn-warning px-3" href="index.html"><i class="bi bi-house-fill me-1"></i> Inicio</a>
+</div>
+<div class="offcanvas offcanvas-start itla-global-panel" tabindex="-1" id="itlaGlobalMenu" aria-labelledby="itlaGlobalMenuLabel">
+  <div class="offcanvas-header text-bg-success">
+    <h5 class="offcanvas-title" id="itlaGlobalMenuLabel">Navegación del proyecto</h5>
+    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" aria-label="Cerrar"></button>
+  </div>
+  <div class="offcanvas-body">
+    <div class="list-group list-group-flush rounded-4 overflow-hidden shadow-sm">
+      <a class="list-group-item list-group-item-action d-flex justify-content-between align-items-center" href="index.html"><span>Inicio</span><i class="bi bi-arrow-right"></i></a>
+<a class="list-group-item list-group-item-action d-flex justify-content-between align-items-center" href="quienes-somos.html"><span>Quiénes somos</span><i class="bi bi-arrow-right"></i></a>
+<a class="list-group-item list-group-item-action d-flex justify-content-between align-items-center" href="historia.html"><span>Historia</span><i class="bi bi-arrow-right"></i></a>
+<a class="list-group-item list-group-item-action d-flex justify-content-between align-items-center" href="oferta-academica.html"><span>Oferta Académica</span><i class="bi bi-arrow-right"></i></a>
+<a class="list-group-item list-group-item-action d-flex justify-content-between align-items-center" href="cafe-digital.html"><span>Café Digital</span><i class="bi bi-arrow-right"></i></a>
+<a class="list-group-item list-group-item-action d-flex justify-content-between align-items-center" href="contactos.html"><span>Contactos</span><i class="bi bi-arrow-right"></i></a>
+<a class="list-group-item list-group-item-action d-flex justify-content-between align-items-center" href="transparencia.html"><span>Transparencia</span><i class="bi bi-arrow-right"></i></a>
+<a class="list-group-item list-group-item-action d-flex justify-content-between align-items-center" href="gestion-docente.html"><span>Gestión Docente</span><i class="bi bi-arrow-right"></i></a>
+<a class="list-group-item list-group-item-action d-flex justify-content-between align-items-center" href="rectoria.html"><span>Rectoría</span><i class="bi bi-arrow-right"></i></a>
+<a class="list-group-item list-group-item-action d-flex justify-content-between align-items-center" href="calidad-gestion.html"><span>Calidad</span><i class="bi bi-arrow-right"></i></a>
+    </div>
+    <div class="alert alert-success mt-3 mb-0"><i class="bi bi-check-circle-fill me-2"></i>Estas páginas están interconectadas de forma local.</div>
+  </div>
+</div>
+
+
+<nav class="navbar navbar-expand-lg navbar-dark fixed-top shadow">
+<div class="container">
+    <a class="navbar-brand fw-bold" href="#">ITLA</a>
+
+    <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#menu">
+        <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="menu">
+        <ul class="navbar-nav ms-auto">
+            <li class="nav-item"><a class="nav-link" href="#">Inicio</a></li>
+            <li class="nav-item"><a class="nav-link" href="#">Oferta</a></li>
+            <li class="nav-item"><a class="nav-link" href="#">Contacto</a></li>
+        </ul>
+    </div>
+</div>
+</nav>
+
+
+<section class="hero">
+<div id="carouselVertical" class="carousel slide carousel-vertical" data-bs-ride="carousel">
+
+<div class="carousel-inner">
+
+    
+    <div class="carousel-item active">
+        <div class="slide d-flex align-items-center justify-content-center text-center text-white"
+             style="background-image:url('https://images.unsplash.com/photo-1522202176988-66273c2fd55f');">
+            <div class="slide-content animate__animated animate__fadeInDown">
+                <h1 class="display-3 fw-bold">Bienvenido al ITLA</h1>
+                <p>Innovación y tecnología</p>
+                <button class="btn btn-custom px-4 py-2">Ver más</button>
+            </div>
+        </div>
+    </div>
+
+    
+    <div class="carousel-item">
+        <div class="slide d-flex align-items-center justify-content-center text-center text-white"
+             style="background-image:url('https://images.unsplash.com/photo-1519389950473-47ba0277781c');">
+            <div class="slide-content animate__animated animate__fadeInUp">
+                <h1 class="display-4 fw-bold">Carreras Tecnológicas</h1>
+                <p>Prepárate para el futuro</p>
+                <button class="btn btn-custom px-4 py-2">Explorar</button>
+            </div>
+        </div>
+    </div>
+
+    
+    <div class="carousel-item">
+        <div class="slide d-flex align-items-center justify-content-center text-center text-white"
+             style="background-image:url('https://images.unsplash.com/photo-1504384308090-c894fdcc538d');">
+            <div class="slide-content animate__animated animate__zoomIn">
+                <h1 class="display-4 fw-bold">Educación de Calidad</h1>
+                <p>Formamos profesionales</p>
+                <button class="btn btn-custom px-4 py-2">Inscribirse</button>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+</div>
+</section>
+
+
+<section class="py-5">
+<div class="container">
+<div class="row g-4">
+
+<div class="col-md-4">
+<div class="card p-4 text-center">
+<h4>Innovación</h4>
+<p>Tecnología de punta</p>
+</div>
+</div>
+
+<div class="col-md-4">
+<div class="card p-4 text-center">
+<h4>Educación</h4>
+<p>Programas actualizados</p>
+</div>
+</div>
+
+<div class="col-md-4">
+<div class="card p-4 text-center">
+<h4>Futuro</h4>
+<p>Oportunidades reales</p>
+</div>
+</div>
+
+</div>
+</div>
+</section>
+
+
+<footer class="text-center py-4">
+<p>© 2026 ITLA - Rediseño moderno</p>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+const carousel = document.querySelector('#carouselVertical');
+setInterval(() => {
+    const bsCarousel = bootstrap.Carousel.getOrCreateInstance(carousel);
+    bsCarousel.next();
+}, 5000);
+</script>
+
+</body>
+</html>

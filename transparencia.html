@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Transparencia ITLA | Rediseño Bootstrap</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+  <style>
+    :root{
+      --verde:#0f9d58;
+      --verde-oscuro:#073b2a;
+      --verde-claro:#e8f8ef;
+      --azul:#0b5ed7;
+      --gris:#f5f7fa;
+      --texto:#1e293b;
+    }
+    body{
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      color:var(--texto);
+      background:linear-gradient(180deg,#ffffff 0%,#f7faf9 100%);
+      position:relative;
+    }
+    .navbar{
+      background:rgba(7,59,42,.95);
+      backdrop-filter: blur(12px);
+    }
+    .navbar-brand img{height:42px;}
+    .hero{
+      min-height:92vh;
+      background:
+        radial-gradient(circle at 85% 20%, rgba(15,157,88,.35), transparent 30%),
+        linear-gradient(135deg, rgba(7,59,42,.95), rgba(15,157,88,.85)),
+        url('https://images.unsplash.com/photo-1450101499163-c8848c66ca85?auto=format&fit=crop&w=1600&q=80') center/cover;
+      color:white;
+      display:flex;
+      align-items:center;
+      position:relative;
+      overflow:hidden;
+    }
+    .hero::after{
+      content:"";
+      position:absolute;
+      width:420px;height:420px;
+      right:-120px;bottom:-120px;
+      border:2px solid rgba(255,255,255,.18);
+      border-radius:50%;
+      animation: float 6s ease-in-out infinite;
+    }
+    @keyframes float{50%{transform:translateY(-25px) scale(1.05)}}
+    .glass-card{
+      background:rgba(255,255,255,.13);
+      border:1px solid rgba(255,255,255,.25);
+      border-radius:28px;
+      backdrop-filter: blur(16px);
+      box-shadow:0 25px 60px rgba(0,0,0,.25);
+    }
+    .search-box{
+      background:white;
+      border-radius:22px;
+      padding:10px;
+      box-shadow:0 20px 40px rgba(0,0,0,.18);
+    }
+    .btn-green{
+      background:var(--verde);
+      color:white;
+      border:0;
+      transition:.3s;
+    }
+    .btn-green:hover{background:#0c7d47;color:white;transform:translateY(-2px)}
+    .section-title span{
+      color:var(--verde);
+      font-weight:700;
+    }
+    .data-card{
+      border:0;
+      border-radius:24px;
+      overflow:hidden;
+      transition:.35s ease;
+      box-shadow:0 12px 30px rgba(15,23,42,.08);
+    }
+    .data-card:hover{
+      transform:translateY(-10px);
+      box-shadow:0 20px 45px rgba(15,23,42,.16);
+    }
+    .icon-box{
+      width:58px;height:58px;
+      display:grid;place-items:center;
+      border-radius:18px;
+      background:var(--verde-claro);
+      color:var(--verde);
+      font-size:1.6rem;
+    }
+    .sidebar-sticky{
+      position:sticky;
+      top:90px;
+      border-radius:22px;
+      box-shadow:0 12px 30px rgba(15,23,42,.08);
+    }
+    .list-group-item.active{
+      background:var(--verde);
+      border-color:var(--verde);
+    }
+    .doc-row{
+      border:1px solid #edf2f7;
+      border-radius:18px;
+      transition:.25s;
+    }
+    .doc-row:hover{
+      border-color:rgba(15,157,88,.45);
+      background:#fbfffd;
+      transform:translateX(6px);
+    }
+    .progress{height:10px;border-radius:999px;}
+    .bg-green{background:var(--verde)!important;}
+    .timeline-dot{
+      width:14px;height:14px;border-radius:50%;background:var(--verde);display:inline-block;margin-right:8px;
+      box-shadow:0 0 0 6px rgba(15,157,88,.12);
+    }
+    footer{background:var(--verde-oscuro);color:white;}
+  </style>
+</head>
+<body data-bs-spy="scroll" data-bs-target="#portalMenu" data-bs-offset="100" tabindex="0">
+
+
+<style id="itla-global-nav-style">
+.itla-global-launcher{position:fixed;left:1rem;bottom:1rem;z-index:2050;display:flex;gap:.5rem;align-items:center}
+.itla-global-launcher .btn{box-shadow:0 14px 34px rgba(0,0,0,.25);border-radius:999px}
+.itla-global-panel a{text-decoration:none}
+.itla-global-mini{position:fixed;left:1rem;bottom:4.7rem;z-index:2049;max-width:320px}
+@media(max-width:576px){.itla-global-mini{display:none}.itla-global-launcher{left:.75rem;bottom:.75rem}}
+</style>
+<div class="itla-global-launcher">
+  <button class="btn btn-success px-3" type="button" data-bs-toggle="offcanvas" data-bs-target="#itlaGlobalMenu" aria-controls="itlaGlobalMenu">
+    <i class="bi bi-grid-3x3-gap-fill me-1"></i> Páginas
+  </button>
+  <a class="btn btn-warning px-3" href="index.html"><i class="bi bi-house-fill me-1"></i> Inicio</a>
+</div>
+<div class="offcanvas offcanvas-start itla-global-panel" tabindex="-1" id="itlaGlobalMenu" aria-labelledby="itlaGlobalMenuLabel">
+  <div class="offcanvas-header text-bg-success">
+    <h5 class="offcanvas-title" id="itlaGlobalMenuLabel">Navegación del proyecto</h5>
+    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" aria-label="Cerrar"></button>
+  </div>
+  <div class="offcanvas-body">
+    <div class="list-group list-group-flush rounded-4 overflow-hidden shadow-sm">
+      <a class="list-group-item list-group-item-action d-flex justify-content-between align-items-center" href="index.html"><span>Inicio</span><i class="bi bi-arrow-right"></i></a>
+<a class="list-group-item list-group-item-action d-flex justify-content-between align-items-center" href="quienes-somos.html"><span>Quiénes somos</span><i class="bi bi-arrow-right"></i></a>
+<a class="list-group-item list-group-item-action d-flex justify-content-between align-items-center" href="historia.html"><span>Historia</span><i class="bi bi-arrow-right"></i></a>
+<a class="list-group-item list-group-item-action d-flex justify-content-between align-items-center" href="oferta-academica.html"><span>Oferta Académica</span><i class="bi bi-arrow-right"></i></a>
+<a class="list-group-item list-group-item-action d-flex justify-content-between align-items-center" href="cafe-digital.html"><span>Café Digital</span><i class="bi bi-arrow-right"></i></a>
+<a class="list-group-item list-group-item-action d-flex justify-content-between align-items-center" href="contactos.html"><span>Contactos</span><i class="bi bi-arrow-right"></i></a>
+<a class="list-group-item list-group-item-action d-flex justify-content-between align-items-center" href="transparencia.html"><span>Transparencia</span><i class="bi bi-arrow-right"></i></a>
+<a class="list-group-item list-group-item-action d-flex justify-content-between align-items-center" href="gestion-docente.html"><span>Gestión Docente</span><i class="bi bi-arrow-right"></i></a>
+<a class="list-group-item list-group-item-action d-flex justify-content-between align-items-center" href="rectoria.html"><span>Rectoría</span><i class="bi bi-arrow-right"></i></a>
+<a class="list-group-item list-group-item-action d-flex justify-content-between align-items-center" href="calidad-gestion.html"><span>Calidad</span><i class="bi bi-arrow-right"></i></a>
+    </div>
+    <div class="alert alert-success mt-3 mb-0"><i class="bi bi-check-circle-fill me-2"></i>Estas páginas están interconectadas de forma local.</div>
+  </div>
+</div>
+
+
+<nav class="navbar navbar-expand-lg navbar-dark fixed-top shadow-sm">
+  <div class="container">
+    <a class="navbar-brand fw-bold d-flex align-items-center gap-2" href="#inicio">
+      <img src="https://itla.edu.do/wp-content/uploads/2025/02/logo-itla-blanco.png" alt="ITLA">
+      <span>Transparencia</span>
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menuPrincipal">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="menuPrincipal">
+      <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-2">
+        <li class="nav-item"><a class="nav-link" href="#documentos">Documentos</a></li>
+        <li class="nav-item"><a class="nav-link" href="#indicadores">Indicadores</a></li>
+        <li class="nav-item"><a class="nav-link" href="#solicitud">Solicitud</a></li>
+        <li class="nav-item"><a class="btn btn-green rounded-pill px-4" href="#portal">Portal</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<header class="hero" id="inicio">
+  <div class="container position-relative z-2">
+    <div class="row align-items-center g-5">
+      <div class="col-lg-7">
+        <span class="badge rounded-pill text-bg-light text-success px-3 py-2 mb-3">Portal de libre acceso a la información</span>
+        <h1 class="display-3 fw-bold mb-4">Transparencia ITLA con acceso simple, claro y moderno</h1>
+        <p class="lead mb-4">Consulta documentos institucionales, procesos, nóminas, compras, estadísticas y canales de solicitud desde una interfaz más limpia y organizada.</p>
+        <div class="search-box d-flex flex-column flex-md-row gap-2">
+          <div class="input-group input-group-lg">
+            <span class="input-group-text bg-white border-0"><i class="bi bi-search text-success"></i></span>
+            <input type="text" class="form-control border-0" placeholder="Buscar nómina, compras, presupuesto...">
+          </div>
+          <button class="btn btn-green btn-lg rounded-4 px-4">Buscar</button>
+        </div>
+      </div>
+      <div class="col-lg-5">
+        <div class="glass-card p-4">
+          <h5 class="fw-bold mb-3"><i class="bi bi-shield-check me-2"></i>Estado del portal</h5>
+          <div class="d-flex justify-content-between mb-2"><span>Actualización documental</span><strong>92%</strong></div>
+          <div class="progress mb-4"><div class="progress-bar bg-green" style="width:92%"></div></div>
+          <div class="row g-3 text-center">
+            <div class="col-6"><div class="p-3 rounded-4 bg-white bg-opacity-25"><h3 class="fw-bold mb-0">24/7</h3><small>Acceso</small></div></div>
+            <div class="col-6"><div class="p-3 rounded-4 bg-white bg-opacity-25"><h3 class="fw-bold mb-0">100%</h3><small>Digital</small></div></div>
+            <div class="col-6"><div class="p-3 rounded-4 bg-white bg-opacity-25"><h3 class="fw-bold mb-0">+12</h3><small>Categorías</small></div></div>
+            <div class="col-6"><div class="p-3 rounded-4 bg-white bg-opacity-25"><h3 class="fw-bold mb-0">ITLA</h3><small>Institucional</small></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="py-5" id="portal">
+  <div class="container">
+    <div class="row g-4">
+      <aside class="col-lg-3">
+        <div id="portalMenu" class="list-group sidebar-sticky p-2 bg-white">
+          <a class="list-group-item list-group-item-action active rounded-4 border-0" href="#documentos"><i class="bi bi-folder2-open me-2"></i>Documentos</a>
+          <a class="list-group-item list-group-item-action rounded-4 border-0" href="#indicadores"><i class="bi bi-bar-chart-line me-2"></i>Indicadores</a>
+          <a class="list-group-item list-group-item-action rounded-4 border-0" href="#procesos"><i class="bi bi-diagram-3 me-2"></i>Procesos</a>
+          <a class="list-group-item list-group-item-action rounded-4 border-0" href="#solicitud"><i class="bi bi-envelope-paper me-2"></i>Solicitud</a>
+        </div>
+      </aside>
+
+      <section class="col-lg-9">
+        <section id="documentos" class="mb-5">
+          <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2 class="section-title fw-bold mb-0">Centro de <span>documentos</span></h2>
+            <span class="badge rounded-pill text-bg-success">Bootstrap: List Group + Badges</span>
+          </div>
+          <div class="row g-4">
+            <div class="col-md-6 col-xl-4">
+              <div class="card data-card h-100 p-4">
+                <div class="icon-box mb-3"><i class="bi bi-cash-stack"></i></div>
+                <h5 class="fw-bold">Nómina institucional</h5>
+                <p class="text-muted">Acceso a documentos relacionados con personal, pagos y recursos humanos.</p>
+                <span class="badge text-bg-light text-success align-self-start">Actualizado</span>
+              </div>
+            </div>
+            <div class="col-md-6 col-xl-4">
+              <div class="card data-card h-100 p-4">
+                <div class="icon-box mb-3"><i class="bi bi-cart-check"></i></div>
+                <h5 class="fw-bold">Compras y contrataciones</h5>
+                <p class="text-muted">Procesos, licitaciones, adjudicaciones y reportes de compras.</p>
+                <span class="badge text-bg-warning">En revisión</span>
+              </div>
+            </div>
+            <div class="col-md-6 col-xl-4">
+              <div class="card data-card h-100 p-4">
+                <div class="icon-box mb-3"><i class="bi bi-file-earmark-text"></i></div>
+                <h5 class="fw-bold">Marco legal</h5>
+                <p class="text-muted">Normativas, resoluciones y documentos legales institucionales.</p>
+                <span class="badge text-bg-success">Disponible</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="indicadores" class="mb-5">
+          <h2 class="section-title fw-bold mb-4">Indicadores de <span>transparencia</span></h2>
+          <div class="card data-card p-4">
+            <div class="row g-4">
+              <div class="col-md-4">
+                <h6>Publicación documental</h6>
+                <div class="progress mb-2"><div class="progress-bar bg-green" style="width:92%"></div></div>
+                <small class="text-muted">92% completado</small>
+              </div>
+              <div class="col-md-4">
+                <h6>Acceso a procesos</h6>
+                <div class="progress mb-2"><div class="progress-bar bg-info" style="width:85%"></div></div>
+                <small class="text-muted">85% disponible</small>
+              </div>
+              <div class="col-md-4">
+                <h6>Respuesta ciudadana</h6>
+                <div class="progress mb-2"><div class="progress-bar bg-warning" style="width:78%"></div></div>
+                <small class="text-muted">78% seguimiento</small>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="procesos" class="mb-5">
+          <h2 class="section-title fw-bold mb-4">Procesos <span>destacados</span></h2>
+          <div class="vstack gap-3">
+            <div class="doc-row p-3 d-flex flex-column flex-md-row justify-content-between align-items-md-center">
+              <div><span class="timeline-dot"></span><strong>Compras públicas</strong><p class="text-muted mb-md-0">Consulta de procesos y documentación de adquisiciones.</p></div>
+              <button class="btn btn-outline-success rounded-pill" data-bs-toggle="collapse" data-bs-target="#compraInfo">Ver detalle</button>
+            </div>
+            <div class="collapse" id="compraInfo"><div class="alert alert-success rounded-4">Aquí se pueden organizar procesos por año, estado, proveedor y tipo de contratación.</div></div>
+            <div class="doc-row p-3 d-flex flex-column flex-md-row justify-content-between align-items-md-center">
+              <div><span class="timeline-dot"></span><strong>Recursos humanos</strong><p class="text-muted mb-md-0">Información laboral, nómina y estructura institucional.</p></div>
+              <button class="btn btn-outline-success rounded-pill" data-bs-toggle="modal" data-bs-target="#modalProceso">Vista rápida</button>
+            </div>
+          </div>
+        </section>
+
+        <section id="solicitud" class="mb-5">
+          <h2 class="section-title fw-bold mb-4">Solicitud de <span>información</span></h2>
+          <div class="card data-card p-4">
+            <div class="row g-4 align-items-center">
+              <div class="col-lg-6">
+                <h4 class="fw-bold">Canal de atención ciudadana</h4>
+                <p class="text-muted">Diseñado para orientar al usuario hacia consultas, documentos y solicitudes públicas de forma clara.</p>
+                <button class="btn btn-green rounded-pill px-4" id="showToast"><i class="bi bi-send me-2"></i>Simular solicitud</button>
+              </div>
+              <div class="col-lg-6">
+                <div class="placeholder-glow">
+                  <span class="placeholder col-12 rounded-4 mb-2" style="height:22px"></span>
+                  <span class="placeholder col-10 rounded-4 mb-2" style="height:22px"></span>
+                  <span class="placeholder col-8 rounded-4 mb-2" style="height:22px"></span>
+                </div>
+                <small class="text-muted">Efecto visual nuevo: Placeholder/Skeleton loading.</small>
+              </div>
+            </div>
+          </div>
+        </section>
+      </section>
+    </div>
+  </div>
+</main>
+
+<div class="modal fade" id="modalProceso" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content rounded-5 border-0 shadow">
+      <div class="modal-header border-0">
+        <h5 class="modal-title fw-bold">Recursos humanos</h5>
+        <button class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <p>La información de recursos humanos puede presentarse en tarjetas, filtros por período y documentos descargables para mejorar la consulta ciudadana.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast-container position-fixed bottom-0 end-0 p-3">
+  <div id="portalToast" class="toast rounded-4 shadow" role="alert">
+    <div class="toast-header">
+      <i class="bi bi-check-circle-fill text-success me-2"></i>
+      <strong class="me-auto">Solicitud registrada</strong>
+      <button type="button" class="btn-close" data-bs-dismiss="toast"></button>
+    </div>
+    <div class="toast-body">Tu solicitud fue simulada correctamente en el rediseño.</div>
+  </div>
+</div>
+
+<footer class="py-4 text-center">
+  <div class="container">
+    <p class="mb-1 fw-bold">Instituto Tecnológico de Las Américas - ITLA</p>
+    <small>Rediseño visual del portal de transparencia con Bootstrap.</small>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+  const toastTrigger = document.getElementById('showToast');
+  const toastLive = document.getElementById('portalToast');
+  if (toastTrigger) {
+    toastTrigger.addEventListener('click', () => {
+      bootstrap.Toast.getOrCreateInstance(toastLive).show();
+    });
+  }
+</script>
+</body>
+</html>
